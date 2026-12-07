@@ -18,6 +18,7 @@ jobs:
           for p in / /panier /etudiant /conseil /robots.txt /sitemap.xml /produit/hp-elitebook-840-g7 /equipe/connexion; do
             echo "$p $(curl -s -o /tmp/p.html -w '%{http_code}' localhost:3000$p)"; curl -sf -o /dev/null localhost:3000$p
           done
+          curl -s localhost:3000/ | grep -o 'google-site-verification" content="[^"]*'
           curl -s localhost:3000/ | grep -o 'catalogue[^<]*\|class="fiche"' | head -8
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' localhost:3000/api/commande)" = 400
           curl -s -o /dev/null -w '%{redirect_url}\n' localhost:3000/equipe | grep connexion

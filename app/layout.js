@@ -9,6 +9,7 @@ const LOGOS = { Facebook: siFacebook, Instagram: siInstagram, TikTok: siTiktok }
 
 export const metadata = {
   metadataBase: new URL(SITE),
+  verification: { google: 'F7JfUheZYnUwUCS3LL8vBmrjC-O7Ht3S8IQs4IGFwIc' },
   alternates: { canonical: './' },
   openGraph: { type: 'website', siteName: 'Univers Nibrace', locale: 'fr_SN', images: [{ url: '/partage.jpg', width: 1200, height: 630, alt: 'Univers Nibrace, ordinateurs à prix étudiant' }] },
   twitter: { card: 'summary_large_image' },
