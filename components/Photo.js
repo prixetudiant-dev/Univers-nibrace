@@ -1,12 +1,25 @@
 import { SUPABASE_URL } from '../lib/config.mjs';
 
-// Photos provisoires livrées avec le site, en attendant celles de la base.
-const LOCALES = new Set(['dell-latitude-5300-2-en-1', 'hp-elitebook-840-g7']);
+// Photos livrées avec le site (nombre par produit), en attendant celles de la base :
+// public/produits/slug.jpg, slug-2.jpg, slug-3.jpg…
+const LOCALES = { 'dell-latitude-5300-2-en-1': 1, 'hp-elitebook-840-g7': 1, 'dell-latitude-3190-2-en-1': 5 };
+
+function photos(p) {
+  const base = [...(p.product_images || [])].sort((a, b) => a.sort_order - b.sort_order);
+  if (base.length) return base.map((i) => ({ src: `${SUPABASE_URL}/storage/v1/object/public/product-images/${i.storage_path}`, alt: i.alt_text || p.name }));
+  return Array.from({ length: LOCALES[p.slug] || 0 }, (_, i) => ({ src: `/produits/${p.slug}${i ? '-' + (i + 1) : ''}.jpg`, alt: i ? `${p.name}, photo ${i + 1}` : p.name }));
+}
 
 export default function Photo({ p, className }) {
-  const img = [...(p.product_images || [])].sort((a, b) => a.sort_order - b.sort_order)[0];
-  const src = img ? `${SUPABASE_URL}/storage/v1/object/public/product-images/${img.storage_path}`
-    : LOCALES.has(p.slug) ? `/produits/${p.slug}.jpg` : null;
-  return src ? <img className={className} src={src} alt={img?.alt_text || p.name} loading="lazy" />
+  const [une] = photos(p);
+  return une ? <img className={className} src={une.src} alt={une.alt} loading="lazy" />
     : <div className={className + ' sans-photo'}>Photo à venir</div>;
+}
+
+export function Galerie({ p }) {
+  const autres = photos(p).slice(1);
+  return <div className="galerie">
+    <Photo p={p} className="grande" />
+    {autres.map((i) => <img key={i.src} className="grande" src={i.src} alt={i.alt} loading="lazy" />)}
+  </div>;
 }

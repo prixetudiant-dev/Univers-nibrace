@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
-import Photo from '../../../components/Photo';
+import { Galerie } from '../../../components/Photo';
 import { Prix, Actions } from '../../../components/Fiche';
 import { produit } from '../../../lib/supabase.mjs';
 
@@ -26,7 +26,7 @@ export default async function Page({ params }) {
     ...(p.product_attributes || []).filter((a) => a.key !== 'Provenance').map((a) => [a.key === 'Mémoire' ? 'Type de mémoire' : a.key, a.value]),
   ].filter(([, v]) => v);
   return <div className="page detail">
-    <Photo p={p} className="grande" />
+    <Galerie p={p} />
     <div>
       <h1>{p.name}</h1>
       <Prix p={p} />
