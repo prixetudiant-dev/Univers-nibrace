@@ -1,0 +1,66 @@
+'use client';
+import Link from 'next/link';
+import { useState } from 'react';
+import { usePanier } from '../../components/Panier';
+import { fcfa, lienWhatsApp } from '../../lib/outils.mjs';
+
+export default function Page() {
+  const { lignes, pret, fixer, vider } = usePanier();
+  const [etat, setEtat] = useState({});
+  const total = lignes.reduce((s, l) => s + l.prix * l.quantite, 0);
+
+  async function commander(e) {
+    e.preventDefault();
+    if (etat.envoi) return;
+    const f = new FormData(e.currentTarget);
+    setEtat({ envoi: true });
+    try {
+      const r = await fetch('/api/commande', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+        nom: f.get('nom'), telephone: f.get('telephone'), adresse: f.get('adresse'), site: f.get('site'),
+        etudiant: f.get('etudiant') === 'on', articles: lignes.map((l) => ({ product_id: l.id, quantity: l.quantite })),
+      }) });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.erreur);
+      const message = `Bonjour Univers Nibrace, je confirme ma commande ${d.numero} :\n`
+        + lignes.map((l) => `- ${l.quantite} x ${l.nom}`).join('\n') + `\nTotal hors livraison : ${fcfa(d.total)}`
+        + (d.remise === 'demandee' ? '\nJe demande la remise étudiante.' : '');
+      vider();
+      setEtat({ fini: d, lien: lienWhatsApp(message) });
+    } catch (err) {
+      setEtat({ erreur: err instanceof TypeError || !err.message ? 'Connexion impossible. Réessayez.' : err.message });
+    }
+  }
+
+  if (etat.fini) return <div className="page etroite">
+    <h1>Commande {etat.fini.numero} enregistrée</h1>
+    <p>Total hors livraison : <strong>{fcfa(etat.fini.total)}</strong>. Vos articles sont réservés 48 heures.</p>
+    <p>Dernière étape : envoyez-la sur WhatsApp pour que nous la confirmions.</p>
+    <a className="btn" href={etat.lien}>Envoyer sur WhatsApp</a>
+    {etat.fini.remise === 'demandee' && <p><Link className="btn clair" href="/etudiant">Envoyer ma carte d’étudiant</Link></p>}
+  </div>;
+  if (!pret) return <div className="page etroite"><h1>Mon panier</h1></div>;
+  if (!lignes.length) return <div className="page etroite"><h1>Mon panier</h1><p>Votre panier est vide.</p><Link className="btn" href="/">Voir les ordinateurs</Link></div>;
+
+  return <div className="page etroite">
+    <h1>Mon panier</h1>
+    {lignes.map((l) => <div className="ligne" key={l.id}>
+      <div><strong>{l.nom}</strong><br />{fcfa(l.prix)}</div>
+      <div className="qte">
+        <button aria-label={`Retirer un ${l.nom}`} onClick={() => fixer(l.id, l.quantite - 1)}>−</button>
+        <span>{l.quantite}</span>
+        <button aria-label={`Ajouter un ${l.nom}`} disabled={l.quantite >= l.max} onClick={() => fixer(l.id, l.quantite + 1)}>+</button>
+      </div>
+    </div>)}
+    <p className="total"><span>Total hors livraison</span><strong>{fcfa(total)}</strong></p>
+    <form onSubmit={commander} className="formulaire">
+      <label>Nom complet<input name="nom" required maxLength={100} autoComplete="name" /></label>
+      <label>Téléphone<input name="telephone" type="tel" required placeholder="77 123 45 67" autoComplete="tel" /></label>
+      <label>Adresse de livraison<textarea name="adresse" required rows={2} maxLength={300} autoComplete="street-address" /></label>
+      <label className="case"><input type="checkbox" name="etudiant" />Je suis étudiant(e) : je demande −10 %</label>
+      <input className="piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      {etat.erreur && <p className="erreur" role="alert">{etat.erreur}</p>}
+      <button className="btn" disabled={etat.envoi}>{etat.envoi ? 'Envoi…' : 'Commander'}</button>
+      <p className="note">Vos coordonnées servent uniquement à traiter votre commande.</p>
+    </form>
+  </div>;
+}
