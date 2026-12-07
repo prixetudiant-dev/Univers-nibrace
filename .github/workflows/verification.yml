@@ -15,7 +15,7 @@ jobs:
       - name: Les pages répondent
         run: |
           npx next start -p 3000 & sleep 6
-          for p in / /panier /etudiant /equipe/connexion; do
+          for p in / /panier /etudiant /conseil /equipe/connexion; do
             echo "$p $(curl -s -o /tmp/p.html -w '%{http_code}' localhost:3000$p)"; curl -sf -o /dev/null localhost:3000$p
           done
           curl -s localhost:3000/ | grep -o 'catalogue[^<]*\|class="fiche"' | head -8

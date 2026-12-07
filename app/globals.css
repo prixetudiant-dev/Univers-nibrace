@@ -36,6 +36,8 @@ dl{margin:0}dl div{display:flex;justify-content:space-between;gap:20px;padding:1
 .formulaire .case{flex-direction:row;align-items:center;gap:12px;min-height:44px;font-weight:400}.case input{width:22px;height:22px;flex:none;accent-color:var(--bleu)}
 fieldset{border:1px solid var(--trait);border-radius:12px;background:#fff;margin:0;padding:8px 16px}legend{font-weight:700}.carte{display:block;width:100%;border-radius:12px;margin-bottom:16px}
 .formulaire .piege{position:absolute!important;left:-9999px;width:1px!important}
+.boutons{display:flex;flex-wrap:wrap;gap:10px}.titre-champ{font-weight:600;margin:0 0 6px}.conseil{background:var(--clair);border-radius:14px;padding:18px;margin-bottom:20px}.conseil ul{padding-left:20px}.conseil>:last-child{margin-bottom:0}
+.formulaire select{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--nuit);font:16px Inter,sans-serif}.formulaire>a{align-self:flex-start;font-size:14px}
 /* Liens en corail, soulignement animé (les boutons ne changent pas) */
 a:not(.btn,.marque,.ligne,.filtres a){color:var(--corail);text-decoration:none;background:linear-gradient(90deg,var(--corail-vif) 0 35%,var(--corail) 50%,var(--corail-vif) 65% 100%) 0 100%/200% 2px repeat-x;-webkit-box-decoration-break:clone;box-decoration-break:clone;animation:lien 2.5s linear infinite;transition:color .2s}
 a:not(.btn,.marque,.ligne,.filtres a):hover,a:not(.btn,.marque,.ligne,.filtres a):active{color:var(--bleu)}
