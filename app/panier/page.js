@@ -20,6 +20,14 @@ export default function Page() {
         etudiant: f.get('etudiant') === 'on', articles: lignes.map((l) => ({ product_id: l.id, quantity: l.quantite })),
       }) });
       const d = await r.json();
+      if (r.status >= 500) {
+        // Le site ne peut pas enregistrer la commande : le client l'envoie directement sur WhatsApp.
+        setEtat({ erreur: 'L’enregistrement ne marche pas pour le moment. Envoyez votre commande sur WhatsApp :', secours: lienWhatsApp(
+          'Bonjour Univers Nibrace, je souhaite commander :\n' + lignes.map((l) => `- ${l.quantite} x ${l.nom}`).join('\n')
+          + `\nTotal hors livraison : ${fcfa(total)}\nNom : ${f.get('nom')}\nTéléphone : ${f.get('telephone')}\nAdresse : ${f.get('adresse')}`
+          + (f.get('etudiant') === 'on' ? '\nJe demande la remise étudiante.' : '')) });
+        return;
+      }
       if (!r.ok) throw new Error(d.erreur);
       const message = `Bonjour Univers Nibrace, je confirme ma commande ${d.numero} :\n`
         + lignes.map((l) => `- ${l.quantite} x ${l.nom}`).join('\n') + `\nTotal hors livraison : ${fcfa(d.total)}`
@@ -59,7 +67,8 @@ export default function Page() {
       <label className="case"><input type="checkbox" name="etudiant" />Je suis étudiant(e) : je demande −10 %</label>
       <input className="piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       {etat.erreur && <p className="erreur" role="alert">{etat.erreur}</p>}
-      <button className="btn" disabled={etat.envoi}>{etat.envoi ? 'Envoi…' : 'Commander'}</button>
+      {etat.secours && <a className="btn" href={etat.secours}>Commander sur WhatsApp</a>}
+      <button className={etat.secours ? 'btn clair' : 'btn'} disabled={etat.envoi}>{etat.envoi ? 'Envoi…' : etat.secours ? 'Réessayer' : 'Commander'}</button>
       <p className="note">Vos coordonnées servent uniquement à traiter votre commande.</p>
     </form>
   </div>;

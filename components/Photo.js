@@ -4,7 +4,7 @@ import { SUPABASE_URL } from '../lib/config.mjs';
 // public/produits/slug.jpg, slug-2.jpg, slug-3.jpg…
 const LOCALES = { 'dell-latitude-5300-2-en-1': 1, 'hp-elitebook-840-g7': 1, 'dell-latitude-3190-2-en-1': 5 };
 
-function photos(p) {
+export function photos(p) {
   const base = [...(p.product_images || [])].sort((a, b) => a.sort_order - b.sort_order);
   if (base.length) return base.map((i) => ({ src: `${SUPABASE_URL}/storage/v1/object/public/product-images/${i.storage_path}`, alt: i.alt_text || p.name }));
   return Array.from({ length: LOCALES[p.slug] || 0 }, (_, i) => ({ src: `/produits/${p.slug}${i ? '-' + (i + 1) : ''}.jpg`, alt: i ? `${p.name}, photo ${i + 1}` : p.name }));

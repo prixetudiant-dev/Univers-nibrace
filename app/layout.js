@@ -2,12 +2,16 @@ import './globals.css';
 import Link from 'next/link';
 import { siFacebook, siInstagram, siTiktok } from 'simple-icons';
 import { PanierProvider, LienPanier } from '../components/Panier';
-import { RESEAUX, WHATSAPP_AFFICHE } from '../lib/config.mjs';
+import { SITE, RESEAUX, WHATSAPP_AFFICHE } from '../lib/config.mjs';
 import { lienWhatsApp } from '../lib/outils.mjs';
 
 const LOGOS = { Facebook: siFacebook, Instagram: siInstagram, TikTok: siTiktok };
 
 export const metadata = {
+  metadataBase: new URL(SITE),
+  alternates: { canonical: './' },
+  openGraph: { type: 'website', siteName: 'Univers Nibrace', locale: 'fr_SN', images: [{ url: '/partage.jpg', width: 1200, height: 630, alt: 'Univers Nibrace, ordinateurs à prix étudiant' }] },
+  twitter: { card: 'summary_large_image' },
   title: { default: 'Univers Nibrace, ordinateurs à prix étudiant à Dakar', template: '%s | Univers Nibrace' },
   description: "Ordinateurs portables garantis à la Médina, Dakar. 10 % de remise avec une carte d'étudiant vérifiée.",
 };

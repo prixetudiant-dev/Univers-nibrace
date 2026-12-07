@@ -4,7 +4,7 @@ import { produits } from '../../lib/supabase.mjs';
 import { prix } from '../../lib/outils.mjs';
 
 export const dynamic = 'force-dynamic';
-export const metadata = { title: 'Quel ordinateur pour mon métier ?' };
+export const metadata = { title: 'Quel ordinateur pour mon métier ?', description: 'Choisissez votre métier et votre budget : on vous conseille l’ordinateur qu’il vous faut, disponible à Dakar.' };
 
 export default async function Page() {
   let liste = null;
