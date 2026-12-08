@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function MenuEquipe({ droits, ici }) {
   const ok = (d) => droits.includes('*') || droits.includes(d);
   const pages = [ok('commandes') && ['commandes', 'Commandes', '/equipe/commandes'], ok('catalogue') && ['produits', 'Produits', '/equipe/produits'],
-    ok('assistance') && ['assistance', 'Assistance', '/equipe/assistance'], ['cartes', 'Cartes', '/equipe']].filter(Boolean);
+    ok('assistance') && ['assistance', 'Assistance', '/equipe/assistance'], ['cartes', 'Cartes', '/equipe'], ['securite', 'Sécurité', '/equipe/securite']].filter(Boolean);
   if (pages.length < 2) return null;
   return <nav className="filtres" aria-label="Espace équipe">
     {pages.map(([k, t, u]) => <Link key={k} href={u} prefetch={false} aria-current={k === ici ? 'page' : undefined}>{t}</Link>)}
