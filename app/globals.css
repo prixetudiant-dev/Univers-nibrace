@@ -70,3 +70,28 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 .retour{max-width:1200px;margin:auto;padding:14px 16px 0}.retour button{min-height:44px;padding:0 18px;border:1px solid var(--trait);border-radius:99px;background:#fff;color:var(--nuit);font:600 15px Inter,sans-serif;cursor:pointer}.retour button:hover{background:var(--clair)}.retour+main>.page{padding-top:16px}
 .etapes{padding-left:22px;margin:0 0 20px}.etapes li{padding:6px 0}.etapes .btn{margin-top:8px}.etapes input{font-size:20px!important;letter-spacing:.05em}
 .heros .presence{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:600;color:#fff}.presence:before{content:"";width:10px;height:10px;border-radius:99px;background:#94A3B8}.presence.ok:before{background:#22C55E}
+/* Nibrace Assistance : bannière animée */
+.banniere{padding:28px 16px 0}.banniere>div{max-width:1168px;margin:auto;border-radius:24px;padding:24px 20px 28px;color:#DCE7FF;background:linear-gradient(120deg,#0B1F44,#1D4ED8 55%,#0B1F44) 0 0/220% 100%;overflow:hidden;display:grid;gap:8px;align-items:center}
+.banniere h2{display:flex;align-items:center;gap:12px;color:#fff;font-size:clamp(23px,4.4vw,40px);margin:0 0 10px}.banniere .accroche{font-size:18px;margin:0 0 14px;color:#fff}
+.badge{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:6px 14px;border-radius:99px;background:rgb(255 255 255/.14);color:#fff;font-weight:600;font-size:14px}.badge span{width:9px;height:9px;border-radius:99px;background:#4ADE80}
+.banniere ul{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}.banniere li{border:1px solid rgb(255 255 255/.35);border-radius:99px;padding:5px 13px;font-size:14px;color:#fff}.banniere .sur{margin:12px 0 0;font-size:14px}
+.btn.brillant{position:relative;overflow:hidden;background:#FF7A66;color:#0B1F44;font-size:17px;min-height:54px;padding:0 28px;border-radius:14px}
+.cadre{max-width:380px;width:100%;margin:auto}.dessin{display:block;width:100%;height:auto;overflow:visible}.dessin g,.dessin circle,.dessin rect{transform-box:fill-box;transform-origin:center}
+.orbite{fill:none;stroke:rgb(255 255 255/.28);stroke-width:2;stroke-dasharray:4 12}.dessin .souris{transform-box:view-box;transform-origin:0 0;transform:translate(250px,160px)}.dessin .progres{transform-origin:left}
+@media(min-width:800px){.banniere>div{grid-template-columns:1fr 400px;padding:30px 44px}.banniere .cadre{order:2}}
+@media(min-width:960px){.accueil-assistance>div{grid-template-columns:1fr 360px}}
+@media(prefers-reduced-motion:no-preference){
+.banniere>div{animation:degrade 9s ease-in-out infinite alternate}.banniere h2 img{animation:logo 3.5s ease-in-out infinite}.badge span{animation:point 1.6s ease-out infinite}
+.btn.brillant{animation:appel 2.6s ease-in-out infinite}.btn.brillant:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgb(255 255 255/.75) 50%,transparent 65%);transform:translateX(-110%);animation:reflet 2.6s ease-in-out infinite}
+.dessin .orbite{animation:tourne 26s linear infinite}.dessin .orbite.inverse{animation-direction:reverse}.dessin .roue{animation:tourne 6s linear infinite}.dessin .portable{animation:flotte 5s ease-in-out infinite}
+.dessin .bulle{animation:bulle 3.6s ease-in-out infinite}.dessin .b2{animation-delay:-1.2s}.dessin .b3{animation-delay:-2.4s}
+.dessin .ondes path{animation:onde 1.8s ease-in-out infinite}.dessin .ondes path:nth-child(2){animation-delay:.25s}.dessin .ondes path:nth-child(3){animation-delay:.5s}
+.dessin .progres{animation:progres 6s ease-in-out infinite}.dessin .coche{animation:coche 6s ease-out infinite}.dessin .souris{animation:souris 6s ease-in-out infinite}.dessin .clic{animation:clic 6s ease-out infinite}}
+@keyframes degrade{to{background-position:100% 0}}@keyframes tourne{to{transform:rotate(360deg)}}
+@keyframes logo{0%,70%,100%{transform:none}80%{transform:rotate(-10deg) scale(1.12)}90%{transform:rotate(10deg) scale(1.12)}}
+@keyframes point{from{box-shadow:0 0 0 0 rgb(74 222 128/.8)}to{box-shadow:0 0 0 10px rgb(74 222 128/0)}}
+@keyframes appel{0%,100%{box-shadow:0 0 0 0 rgb(255 122 102/.6)}50%{box-shadow:0 0 0 12px rgb(255 122 102/0)}}@keyframes reflet{0%,40%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+@keyframes bulle{50%{transform:translateY(-12px) scale(1.06)}}@keyframes onde{0%,100%{opacity:.2}40%{opacity:1}}
+@keyframes progres{0%,12%{transform:scaleX(.04)}62%,100%{transform:scaleX(1)}}@keyframes coche{0%,62%{transform:scale(0)}70%{transform:scale(1.25)}76%,94%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes souris{0%{transform:translate(262px,186px)}10%,20%{transform:translate(152px,158px)}62%{transform:translate(258px,160px)}78%,90%{transform:translate(244px,138px)}100%{transform:translate(262px,186px)}}
+@keyframes clic{0%,9%{transform:scale(.2);opacity:0}11%{opacity:1}18%{transform:scale(1.8);opacity:0}78%{transform:scale(.2);opacity:0}80%{opacity:1}88%,100%{transform:scale(1.8);opacity:0}}
