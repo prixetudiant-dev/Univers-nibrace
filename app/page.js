@@ -5,7 +5,7 @@ import Filtres from '../components/Filtres';
 import Photo, { photos } from '../components/Photo';
 import { fcfa, prix } from '../lib/outils.mjs';
 import { produits } from '../lib/supabase.mjs';
-import { SITE, RESEAUX, WHATSAPP, PAIEMENTS } from '../lib/config.mjs';
+import { SITE, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS } from '../lib/config.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,13 +20,14 @@ const BOUTIQUE = {
 export default async function Accueil() {
   let liste = null;
   try { liste = await produits(); } catch (e) { console.error('produits', e.message); }
-  // Les ordinateurs d'abord, puis les accessoires.
-  const tries = [...(liste || [])].sort((a, b) => Number(!a.processor) - Number(!b.processor));
+  // Les ordinateurs d'abord, puis les téléphones, puis les accessoires.
+  const rang = (p) => (p.processor ? 0 : p.category_id === CATEGORIE_TELEPHONES ? 1 : 2);
+  const tries = [...(liste || [])].sort((a, b) => rang(a) - rang(b));
   // Vitrine : un ordinateur disponible par marque.
   const vitrine = [...new Map(tries.filter((p) => p.processor && p.available_quantity > 0 && photos(p).length).map((p) => [p.brand, p])).values()].slice(0, 4);
   const fiches = tries.map((p) => ({
     id: p.id, vue: <Fiche p={p} />,
-    etiquettes: [p.processor && 'Ordinateurs', p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile', !p.processor && 'Accessoires'].filter(Boolean),
+    etiquettes: [p.processor && 'Ordinateurs', p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile', !p.processor && (p.category_id === CATEGORIE_TELEPHONES ? 'Téléphones' : 'Accessoires')].filter(Boolean),
   }));
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BOUTIQUE).replace(/</g, '\\u003c') }} />

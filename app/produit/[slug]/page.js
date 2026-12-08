@@ -33,7 +33,7 @@ export default async function Page({ params }) {
   const fiche = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || undefined,
     brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined, image: photos(p).map((i) => new URL(i.src, SITE).href),
-    offers: { '@type': 'Offer', price: prix(p), priceCurrency: 'XOF', url: `${SITE}/produit/${p.slug}`, itemCondition: 'https://schema.org/' + ({ neuf: 'NewCondition', reconditionne: 'RefurbishedCondition' }[p.condition] || 'UsedCondition'), availability: 'https://schema.org/' + (p.available_quantity > 0 ? 'InStock' : 'OutOfStock') },
+    offers: { '@type': 'Offer', price: prix(p), priceCurrency: 'XOF', url: `${SITE}/produit/${p.slug}`, itemCondition: p.condition ? 'https://schema.org/' + ({ neuf: 'NewCondition', reconditionne: 'RefurbishedCondition' }[p.condition] || 'UsedCondition') : undefined, availability: 'https://schema.org/' + (p.available_quantity > 0 ? 'InStock' : 'OutOfStock') },
   };
   return <div className="page detail">
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(fiche).replace(/</g, '\\u003c') }} />
