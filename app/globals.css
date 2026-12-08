@@ -48,3 +48,22 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a:not(.btn,.marque,.ligne,.filtres a){animation:none}}
 .section{margin-top:32px}details{margin-top:24px}summary{min-height:44px;cursor:pointer}.ligne>span:last-child{text-align:right}
 .conseil.paiement{margin:0;font-size:15px}
+
+/* Accueil : vitrine, engagements et grandes photos */
+.resume{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.vitrine{display:none}
+.atouts{background:#fff;border-bottom:1px solid #E3E8F0}.atouts ul{max-width:1200px;margin:auto;padding:20px 16px;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.atouts li{display:flex;flex-direction:column;border-left:3px solid var(--corail-vif);padding-left:12px;line-height:1.35}.atouts span{color:var(--gris);font-size:14px}
+@media(min-width:700px){.atouts ul{grid-template-columns:repeat(4,1fr)}.fiche .haut{flex-direction:column}.fiche .vignette{width:100%;height:auto;aspect-ratio:4/3}}
+@media(min-width:960px){.heros>div{display:grid;grid-template-columns:1fr 480px;gap:40px;align-items:center}.vitrine{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.heros .vitrine a.tuile{display:flex;flex-direction:column;gap:2px;background:#fff;border-radius:14px;padding:8px 8px 10px;color:var(--nuit);font-size:14px;line-height:1.3;animation:entree .6s ease-out backwards,flotte 5s ease-in-out .6s infinite}
+.heros .vitrine a.tuile:hover{background:var(--clair)}.tuile .image{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:9px;margin-bottom:6px}.tuile span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tuile strong{font-size:16px}}
+/* Animations (coupées si le téléphone demande moins de mouvement) */
+@keyframes entree{from{opacity:0;transform:translateY(24px)}}
+@keyframes flotte{50%{transform:translateY(-7px)}}
+@media(prefers-reduced-motion:no-preference){
+.heros h1,.heros p,.heros .boutons{animation:entree .6s ease-out backwards}.heros p{animation-delay:.12s}.heros .boutons{animation-delay:.24s}
+.fiche{transition:transform .25s,box-shadow .25s}.vignette{transition:transform .4s}.btn{transition:transform .15s,filter .15s}.btn:active{transform:scale(.96)}}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.fiche:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgb(11 31 68/.14)}.fiche:hover .vignette{transform:scale(1.03)}}
+.heros .vitrine a.tuile:nth-child(2){animation-delay:.12s,1.4s}.heros .vitrine a.tuile:nth-child(3){animation-delay:.24s,2.2s}.heros .vitrine a.tuile:nth-child(4){animation-delay:.36s,3s}
+@media(prefers-reduced-motion:reduce){.heros .vitrine a.tuile{animation:none}}
