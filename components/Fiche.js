@@ -31,6 +31,7 @@ export default function Fiche({ p }) {
         {p.processor && <span>{p.processor}{p.cpu_generation && `, ${p.cpu_generation}`}</span>}
         <span>{memoire(p)}</span>
         <span>{ecran(p)}</span>
+        {!p.processor && p.description && <span className="resume">{p.description}</span>}
         {p.warranty_months > 0 && <span>Garantie {p.warranty_months} mois</span>}
       </div>
     </div>
