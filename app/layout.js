@@ -2,6 +2,7 @@ import './globals.css';
 import Link from 'next/link';
 import { siFacebook, siInstagram, siTiktok } from 'simple-icons';
 import { PanierProvider, LienPanier } from '../components/Panier';
+import Retour from '../components/Retour';
 import { SITE, RESEAUX, WHATSAPP_AFFICHE } from '../lib/config.mjs';
 import { lienWhatsApp } from '../lib/outils.mjs';
 import { PAGES } from '../lib/pages.mjs';
@@ -21,6 +22,7 @@ export const metadata = {
 export default function Layout({ children }) {
   return <html lang="fr"><body><PanierProvider>
     <header className="tete"><Link href="/" className="marque"><img src="/logo.png" alt="" width="38" height="36" />UNIVERS NIBRACE</Link><LienPanier /></header>
+    <Retour />
     <main>{children}</main>
     <footer><div>
       <h2>Une question ?</h2>

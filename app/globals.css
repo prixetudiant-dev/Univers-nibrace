@@ -67,3 +67,4 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 @media(prefers-reduced-motion:no-preference) and (hover:hover){.fiche:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgb(11 31 68/.14)}.fiche:hover .vignette{transform:scale(1.03)}}
 .heros .vitrine a.tuile:nth-child(2){animation-delay:.12s,1.4s}.heros .vitrine a.tuile:nth-child(3){animation-delay:.24s,2.2s}.heros .vitrine a.tuile:nth-child(4){animation-delay:.36s,3s}
 @media(prefers-reduced-motion:reduce){.heros .vitrine a.tuile{animation:none}}
+.retour{max-width:1200px;margin:auto;padding:14px 16px 0}.retour button{min-height:44px;padding:0 18px;border:1px solid var(--trait);border-radius:99px;background:#fff;color:var(--nuit);font:600 15px Inter,sans-serif;cursor:pointer}.retour button:hover{background:var(--clair)}.retour+main>.page{padding-top:16px}
