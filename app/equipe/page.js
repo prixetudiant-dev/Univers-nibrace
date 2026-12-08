@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cartes } from '../../lib/supabase.mjs';
-import { jetonEquipe } from '../../lib/session.mjs';
+import { jetonEquipe, mesDroits } from '../../lib/session.mjs';
+import MenuEquipe from '../../components/MenuEquipe';
 import { seDeconnecter } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -10,13 +11,14 @@ const ETATS = { en_attente: 'Vérifier', validee: 'Validée', refusee: 'Refusée
 
 export default async function Page({ searchParams }) {
   const jeton = await jetonEquipe();
+  const droits = await mesDroits(jeton);
   const traitees = (await searchParams).vue === 'traitees';
   let liste;
   try { liste = await cartes(jeton); } catch (e) { if (e.statut === 401) redirect('/equipe/connexion'); throw e; }
   const attente = liste.filter((c) => c.status === 'en_attente').reverse();
   const faites = liste.filter((c) => c.status !== 'en_attente');
   const vues = traitees ? faites : attente;
-  return <div className="page etroite"><h1>Cartes étudiantes</h1>
+  return <div className="page etroite"><MenuEquipe droits={droits} ici="cartes" /><h1>Cartes étudiantes</h1>
     <nav className="filtres" aria-label="Cartes">
       <Link href="/equipe" aria-current={traitees ? undefined : 'page'}>En attente ({attente.length})</Link>
       <Link href="/equipe?vue=traitees" aria-current={traitees ? 'page' : undefined}>Traitées ({faites.length})</Link>
