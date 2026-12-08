@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import FormCarte from '../../components/FormCarte';
 import { usePanier } from '../../components/Panier';
 import { fcfa, lienWhatsApp } from '../../lib/outils.mjs';
 import { PAIEMENTS } from '../../lib/config.mjs';
@@ -34,7 +35,7 @@ export default function Page() {
         + lignes.map((l) => `- ${l.quantite} x ${l.nom}`).join('\n') + `\nTotal hors livraison : ${fcfa(d.total)}`
         + (d.remise === 'demandee' ? '\nJe demande la remise étudiante.' : '');
       vider();
-      setEtat({ fini: d, lien: lienWhatsApp(message) });
+      setEtat({ fini: d, lien: lienWhatsApp(message), client: { nom: f.get('nom'), telephone: f.get('telephone') } });
     } catch (err) {
       setEtat({ erreur: err instanceof TypeError || !err.message ? 'Connexion impossible. Réessayez.' : err.message });
     }
@@ -43,9 +44,13 @@ export default function Page() {
   if (etat.fini) return <div className="page etroite">
     <h1>Commande {etat.fini.numero} enregistrée</h1>
     <p>Total hors livraison : <strong>{fcfa(etat.fini.total)}</strong>. Vos articles sont réservés 48 heures.</p>
-    <p>Dernière étape : envoyez-la sur WhatsApp pour que nous la confirmions.</p>
+    {etat.fini.remise === 'demandee' && <>
+      <h2>Votre carte d’étudiant</h2>
+      <p>Ajoutez-la pour demander vos −10 %.</p>
+      <FormCarte client={etat.client} />
+      <h2>Confirmer la commande</h2></>}
+    <p>Dernière étape : envoyez votre commande sur WhatsApp pour que nous la confirmions.</p>
     <a className="btn" href={etat.lien}>Envoyer sur WhatsApp</a>
-    {etat.fini.remise === 'demandee' && <p><Link className="btn clair" href="/etudiant">Envoyer ma carte d’étudiant</Link></p>}
   </div>;
   if (!pret) return <div className="page etroite"><h1>Mon panier</h1></div>;
   if (!lignes.length) return <div className="page etroite"><h1>Mon panier</h1><p>Votre panier est vide.</p><Link className="btn" href="/">Voir les ordinateurs</Link></div>;
