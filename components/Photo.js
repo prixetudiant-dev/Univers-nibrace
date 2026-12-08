@@ -2,9 +2,9 @@ import { SUPABASE_URL } from '../lib/config.mjs';
 
 // Photos livrées avec le site (nombre par produit), en attendant celles de la base :
 // public/produits/slug.jpg, slug-2.jpg, slug-3.jpg…
-const LOCALES = { 'dell-latitude-5300-2-en-1': 1, 'hp-elitebook-840-g7': 1, 'hp-elitebook-835-g7': 6, 'hp-elitebook-835-g8': 4, 'dell-latitude-3190-2-en-1': 5, 'acer-travelmate-spin': 4 };
+const LOCALES = { 'dell-latitude-5300-2-en-1': 1, 'hp-elitebook-840-g7': 1, 'hp-elitebook-835-g7': 6, 'hp-elitebook-835-g8': 4, 'dell-latitude-3190-2-en-1': 5, 'acer-travelmate-spin': 4, 'hp-elitebook-840-g6': 2 };
 // Versions d'un même modèle qui partagent les mêmes photos.
-const MODELE = { 'acer-travelmate-spin-4go': 'acer-travelmate-spin', 'acer-travelmate-spin-8go': 'acer-travelmate-spin' };
+const MODELE = { 'acer-travelmate-spin-4go': 'acer-travelmate-spin', 'acer-travelmate-spin-8go': 'acer-travelmate-spin', 'hp-elitebook-840-g6-16go-512go': 'hp-elitebook-840-g6' };
 
 export function photos(p) {
   const base = [...(p.product_images || [])].sort((a, b) => a.sort_order - b.sort_order);
