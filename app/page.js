@@ -40,7 +40,7 @@ export default async function Accueil() {
     </div></section>
     <section className="atouts" aria-label="Nos engagements"><ul>
       <li><strong>Garantie 6 mois</strong><span>Sur tous nos ordinateurs</span></li>
-      <li><strong>−10 % étudiant</strong><span>Avec une carte vérifiée</span></li>
+      <li><strong>−10 % étudiant</strong><span>Avec une carte vérifiée, hors téléphones</span></li>
       <li><strong>Paiement facile</strong><span>À la livraison, Wave, Orange Money ou espèces</span></li>
       <li><strong>Boutique à la Médina</strong><span>Rue 37 angle Blaise Diagne</span></li>
     </ul></section>

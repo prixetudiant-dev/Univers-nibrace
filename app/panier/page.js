@@ -46,7 +46,7 @@ export default function Page() {
     <p>Total hors livraison : <strong>{fcfa(etat.fini.total)}</strong>. Vos articles sont réservés 48 heures.</p>
     {etat.fini.remise === 'demandee' && <>
       <h2>Votre carte d’étudiant</h2>
-      <p>Ajoutez-la pour demander vos −10 %.</p>
+      <p>Ajoutez-la pour demander vos −10 % (hors téléphones).</p>
       <FormCarte client={etat.client} />
       <h2>Confirmer la commande</h2></>}
     <p>Dernière étape : envoyez votre commande sur WhatsApp pour que nous la confirmions.</p>
@@ -70,7 +70,8 @@ export default function Page() {
       <label>Nom complet<input name="nom" required maxLength={100} autoComplete="name" /></label>
       <label>Téléphone<input name="telephone" type="tel" required placeholder="77 123 45 67" autoComplete="tel" /></label>
       <label>Adresse de livraison<textarea name="adresse" required rows={2} maxLength={300} autoComplete="street-address" /></label>
-      <label className="case"><input type="checkbox" name="etudiant" />Je suis étudiant(e) : je demande −10 %</label>
+      {lignes.every((l) => l.sansRemise) ? <p className="note">Pas de remise étudiante sur les téléphones.</p>
+        : <label className="case"><input type="checkbox" name="etudiant" />Je suis étudiant(e) : je demande −10 %{lignes.some((l) => l.sansRemise) && ' (hors téléphones)'}</label>}
       <input className="piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p className="conseil paiement"><strong>Paiement :</strong> {PAIEMENTS}. Vous réglez après confirmation de votre commande sur WhatsApp.</p>
       {etat.erreur && <p className="erreur" role="alert">{etat.erreur}</p>}
