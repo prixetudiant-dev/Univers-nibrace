@@ -31,11 +31,11 @@ export default async function Page({ params }) {
     <section className="section">
       <h2>Bien choisir</h2>
       <ul>{c.conseils.map((t) => <li key={t}>{t}</li>)}</ul>
-      <p>Pas sûr de votre choix ? <Link href="/conseil">Trouvez l’ordinateur qu’il vous faut.</Link></p>
+      {!c.telephone && <p>Pas sûr de votre choix ? <Link href="/conseil">Trouvez l’ordinateur qu’il vous faut.</Link></p>}
     </section>
     <section className="section">
       <h2>Acheter à Dakar</h2>
-      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne. Paiement : {PAIEMENTS}. <Link href="/etudiant">−10 % avec une carte d’étudiant vérifiée.</Link></p>
+      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne. Paiement : {PAIEMENTS}. {!c.telephone && <Link href="/etudiant">−10 % avec une carte d’étudiant vérifiée.</Link>}</p>
     </section>
   </div>;
 }

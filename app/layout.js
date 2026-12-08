@@ -15,8 +15,8 @@ export const metadata = {
   alternates: { canonical: './' },
   openGraph: { type: 'website', siteName: 'Univers Nibrace', locale: 'fr_SN', images: [{ url: '/partage.jpg', width: 1200, height: 630, alt: 'Univers Nibrace, ordinateurs à prix étudiant' }] },
   twitter: { card: 'summary_large_image' },
-  title: { default: 'Univers Nibrace, ordinateurs à prix étudiant à Dakar', template: '%s | Univers Nibrace' },
-  description: "Ordinateurs portables garantis à la Médina, Dakar. 10 % de remise avec une carte d'étudiant vérifiée.",
+  title: { default: 'Univers Nibrace, ordinateurs et iPhone à Dakar', template: '%s | Univers Nibrace' },
+  description: "Ordinateurs portables garantis 6 mois, iPhone et accessoires à la Médina, Dakar. Paiement à la livraison, Wave ou Orange Money.",
 };
 
 export default function Layout({ children }) {
@@ -30,7 +30,7 @@ export default function Layout({ children }) {
       <nav aria-label="Réseaux sociaux">{RESEAUX.map(([n, u]) => <a key={n} className="btn blanc reseau" href={u} target="_blank" rel="noreferrer">
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
       </a>)}</nav>
-      <nav aria-label="Nos ordinateurs"><Link href="/assistance">Assistance à distance</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
+      <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
       <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar</p>
       <Link href="/equipe">Espace équipe</Link>
     </div></footer>
