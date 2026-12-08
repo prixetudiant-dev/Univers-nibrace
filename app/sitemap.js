@@ -1,9 +1,11 @@
 import { SITE } from '../lib/config.mjs';
+import { PAGES, produitsDe } from '../lib/pages.mjs';
 import { produits } from '../lib/supabase.mjs';
 
 export const dynamic = 'force-dynamic';
 
 export default async function sitemap() {
   const liste = await produits().catch(() => []);
-  return ['', '/conseil', '/etudiant', ...liste.map((p) => '/produit/' + p.slug)].map((c) => ({ url: SITE + c }));
+  const pages = Object.keys(PAGES).filter((n) => produitsDe(PAGES[n], liste).length).map((n) => '/ordinateurs/' + n);
+  return ['', '/conseil', '/etudiant', ...pages, ...liste.map((p) => '/produit/' + p.slug)].map((c) => ({ url: SITE + c }));
 }
