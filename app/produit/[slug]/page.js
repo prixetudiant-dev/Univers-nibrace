@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { Galerie, photos } from '../../../components/Photo';
 import { Prix, Actions } from '../../../components/Fiche';
 import { fcfa, prix } from '../../../lib/outils.mjs';
-import { SITE } from '../../../lib/config.mjs';
+import { SITE, PAIEMENTS } from '../../../lib/config.mjs';
 import { produit } from '../../../lib/supabase.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -43,6 +43,7 @@ export default async function Page({ params }) {
       <Prix p={p} />
       <p className="note">Prix étudiant accordé après <Link href="/etudiant">vérification de votre carte</Link>.</p>
       <Actions p={p} />
+      <p className="note">Paiement : {PAIEMENTS}.</p>
       {p.description && <p>{p.description}</p>}
       <h2>Caractéristiques</h2>
       <dl>{specs.map(([k, v], i) => <div key={i}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
