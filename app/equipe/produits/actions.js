@@ -2,9 +2,9 @@
 import { randomUUID } from 'node:crypto';
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { base, deposerPhoto, effacerPhoto } from '../../../lib/supabase.mjs';
+import { base, deposerPhoto, effacerPhoto, effacerVideo, lienDepotVideo, videoPresente } from '../../../lib/supabase.mjs';
 import { exiger } from '../../../lib/session.mjs';
-import { enSlug, entier, estUuid, texte, typeImage } from '../../../lib/outils.mjs';
+import { enSlug, entier, estUuid, texte, typeImage, typeVideo } from '../../../lib/outils.mjs';
 
 async function tenter(appel) {
   try { return { valeur: await appel() }; } catch (e) {
@@ -101,4 +101,36 @@ export async function retirerPhoto(_a, f) {
   if (!r.valeur?.length) return { erreur: 'Photo introuvable.' };
   await effacerPhoto(r.valeur[0].storage_path).catch((e) => console.error('photo', e.message));
   return ok('Photo retirée.');
+}
+
+export async function preparerVideo(id, nom) {
+  const { jeton } = await exiger('catalogue');
+  const type = typeVideo(nom);
+  if (!estUuid(id) || !type) return { erreur: 'Choisissez une vidéo MP4, MOV ou WebM.' };
+  const chemin = `${id}/${randomUUID()}.${type[1]}`;
+  const r = await tenter(() => lienDepotVideo(jeton, chemin));
+  return r.erreur ? r : { url: r.valeur, chemin };
+}
+
+export async function confirmerVideo(id, chemin) {
+  const { jeton } = await exiger('catalogue');
+  const [dossier, fichier, ...reste] = String(chemin).split('/');
+  const [nom, ext, ...plus] = String(fichier).split('.');
+  if (!estUuid(id) || dossier !== id || reste.length || plus.length || !estUuid(nom) || !['mp4', 'mov', 'webm'].includes(ext)) return { erreur: 'Vidéo introuvable.' };
+  const r = await tenter(async () => {
+    if (!(await videoPresente(chemin))) throw new Error('VIDEO_ABSENTE');
+    return base(jeton, 'product_videos', 'POST', { product_id: id, storage_path: chemin });
+  });
+  return r.erreur ? r : ok('Vidéo ajoutée.');
+}
+
+export async function retirerVideo(_a, f) {
+  const { jeton } = await exiger('catalogue');
+  const id = f.get('video');
+  if (!estUuid(id)) return { erreur: 'Vidéo introuvable.' };
+  const r = await tenter(() => base(jeton, 'product_videos?id=eq.' + id, 'DELETE'));
+  if (r.erreur) return r;
+  if (!r.valeur?.length) return { erreur: 'Vidéo introuvable.' };
+  await effacerVideo(r.valeur[0].storage_path).catch((e) => console.error('video', e.message));
+  return ok('Vidéo retirée.');
 }
