@@ -25,8 +25,8 @@ export function PanierProvider({ children }) {
   const ajouter = (p) => setLignes((ls) => {
     const max = Math.min(QTE_MAX, p.dispo);
     const l = ls.find((x) => x.id === p.id);
-    if (l) return ls.map((x) => (x.id === p.id ? { ...x, prix: p.prix, max, quantite: Math.min(x.quantite + 1, max) } : x));
-    return [...ls, { id: p.id, nom: p.nom, prix: p.prix, max, quantite: 1 }];
+    if (l) return ls.map((x) => (x.id === p.id ? { ...x, prix: p.prix, sansRemise: p.sansRemise, max, quantite: Math.min(x.quantite + 1, max) } : x));
+    return [...ls, { id: p.id, nom: p.nom, prix: p.prix, sansRemise: p.sansRemise, max, quantite: 1 }];
   });
   return <Ctx.Provider value={{ lignes, pret, fixer, ajouter, vider: () => setLignes([]) }}>{children}</Ctx.Provider>;
 }

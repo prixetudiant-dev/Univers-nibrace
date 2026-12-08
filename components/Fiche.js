@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Photo from './Photo';
 import { BoutonAjouter } from './Panier';
-import { fcfa, prix, prixEtudiant, lienWhatsApp } from '../lib/outils.mjs';
+import { fcfa, prix, prixEtudiant, sansRemise, lienWhatsApp } from '../lib/outils.mjs';
 
 export const attribut = (p, cle) => p.product_attributes?.find((a) => a.key === cle)?.value;
 export const ecran = (p) => [p.screen_inches && `${String(Number(p.screen_inches)).replace('.', ',')}"`, attribut(p, 'Écran')].filter(Boolean).join(' ');
@@ -11,13 +11,13 @@ export function Prix({ p }) {
   return <div className="prix">
     <strong>{fcfa(prix(p))}</strong>
     {p.promo_price_fcfa && <s>{fcfa(p.price_fcfa)}</s>}
-    <span className="etu">Étudiant : {fcfa(prixEtudiant(p))}</span>
+    {!sansRemise(p) && <span className="etu">Étudiant : {fcfa(prixEtudiant(p))}</span>}
   </div>;
 }
 
 export function Actions({ p }) {
   return <div className="actions">
-    <BoutonAjouter p={{ id: p.id, nom: p.name, prix: prix(p), dispo: p.available_quantity ?? 0 }} />
+    <BoutonAjouter p={{ id: p.id, nom: p.name, prix: prix(p), dispo: p.available_quantity ?? 0, sansRemise: sansRemise(p) }} />
     <a className="btn nuit" href={lienWhatsApp(`Bonjour Univers Nibrace, je suis intéressé par : ${p.name} à ${fcfa(prix(p))}.`)}>WhatsApp</a>
   </div>;
 }

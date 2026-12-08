@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Galerie, photos } from '../../../components/Photo';
 import { Prix, Actions } from '../../../components/Fiche';
-import { fcfa, prix } from '../../../lib/outils.mjs';
+import { fcfa, prix, sansRemise } from '../../../lib/outils.mjs';
 import { SITE, PAIEMENTS } from '../../../lib/config.mjs';
 import { produit } from '../../../lib/supabase.mjs';
 
@@ -41,7 +41,7 @@ export default async function Page({ params }) {
     <div>
       <h1>{p.name}</h1>
       <Prix p={p} />
-      <p className="note">Prix étudiant accordé après <Link href="/etudiant">vérification de votre carte</Link>.</p>
+      {!sansRemise(p) && <p className="note">Prix étudiant accordé après <Link href="/etudiant">vérification de votre carte</Link>.</p>}
       <Actions p={p} />
       <p className="note">Paiement : {PAIEMENTS}.</p>
       {p.description && <p>{p.description}</p>}
