@@ -2,8 +2,7 @@ import FormAssistance from '../../components/FormAssistance';
 import { assistanceDisponible } from '../../lib/supabase.mjs';
 
 export const dynamic = 'force-dynamic';
-// En test : page absente des menus et de Google. Retirer « robots » à l'ouverture du service.
-export const metadata = { title: 'Nibrace Assistance', description: 'Dépannage informatique à distance, avec votre accord.', robots: { index: false } };
+export const metadata = { title: 'Nibrace Assistance, dépannage informatique à distance', description: 'Dépannage informatique à distance pour Windows et Mac, au Sénégal et à l’étranger. Gratuit pour le moment, et seulement avec votre accord.' };
 
 export default async function Page() {
   const dispo = await assistanceDisponible().catch(() => false);

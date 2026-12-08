@@ -30,7 +30,7 @@ export default function Layout({ children }) {
       <nav aria-label="Réseaux sociaux">{RESEAUX.map(([n, u]) => <a key={n} className="btn blanc reseau" href={u} target="_blank" rel="noreferrer">
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
       </a>)}</nav>
-      <nav aria-label="Nos ordinateurs">{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
+      <nav aria-label="Nos ordinateurs"><Link href="/assistance">Assistance à distance</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
       <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar</p>
       <Link href="/equipe">Espace équipe</Link>
     </div></footer>
