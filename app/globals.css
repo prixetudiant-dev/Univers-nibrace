@@ -25,7 +25,7 @@ main{min-height:55vh}.page{max-width:1200px;margin:auto;padding:28px 16px}.etroi
 .offre{background:var(--clair)}.offre ol{margin:0;padding-left:22px}.offre li{padding:5px 0}
 footer h2{color:#fff}footer nav{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.reseau{gap:8px;padding:0 14px;font-size:15px}footer a:not(.btn){color:#C9D6F2;display:inline-block;padding:10px 0}footer p{margin:4px 0}
 .galerie{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;min-width:0}.galerie>*{flex:0 0 100%;scroll-snap-align:start}.galerie>:not(:only-child){flex-basis:88%;min-width:0}
-.detail{display:grid;gap:24px}.detail>*{min-width:0}.grande{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}.detail .prix{justify-content:flex-start;margin-bottom:8px}.detail .etu{margin-left:0}
+.detail{display:grid;gap:24px}.detail>*{min-width:0}.grande{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px}.video{object-fit:contain;background:var(--nuit)}.detail .prix{justify-content:flex-start;margin-bottom:8px}.detail .etu{margin-left:0}
 @media(min-width:800px){.detail{grid-template-columns:1fr 1fr;align-items:start}}
 dl{margin:0}dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid #DDE3ED}dt{color:var(--gris)}dd{margin:0;text-align:right;font-weight:600}
 .note,small{color:var(--gris);font-size:14px;font-weight:400}.erreur{color:var(--rouge);font-weight:600;margin:0}

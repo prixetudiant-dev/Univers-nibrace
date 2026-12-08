@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import FormAction from '../../../../components/FormAction';
-import { photos } from '../../../../components/Photo';
+import VideoProduit from '../../../../components/VideoProduit';
+import { photos, videos } from '../../../../components/Photo';
 import { base } from '../../../../lib/supabase.mjs';
 import { exiger, lire, peut } from '../../../../lib/session.mjs';
 import { estUuid } from '../../../../lib/outils.mjs';
-import { ajouterPhoto, bougerStock, enregistrer, publier, retirerPhoto } from '../actions';
+import { ajouterPhoto, bougerStock, enregistrer, publier, retirerPhoto, retirerVideo } from '../actions';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Produit', robots: { index: false } };
@@ -16,7 +17,7 @@ export default async function Page({ params }) {
   const neuf = id === 'nouveau';
   if (!neuf && !estUuid(id)) notFound();
   const categories = await lire(() => base(jeton, 'categories?select=id,name&is_active=is.true&order=sort_order,name'));
-  const [p] = neuf ? [{}] : await lire(() => base(jeton, `products?select=*,product_images(id,storage_path,alt_text,sort_order)&id=eq.${id}`));
+  const [p] = neuf ? [{}] : await lire(() => base(jeton, `products?select=*,product_images(id,storage_path,alt_text,sort_order),product_videos(id,storage_path,created_at)&id=eq.${id}`));
   if (!p) notFound();
   const cache = neuf ? null : <input type="hidden" name="id" value={id} />;
   const enLigne = p.status === 'publie';
@@ -38,6 +39,11 @@ export default async function Page({ params }) {
       {vues.length > 0 && images.length === 0 && <p className="note">Photo fournie avec le site. Elle sera remplacée par la première que vous ajoutez.</p>}
       <FormAction action={ajouterPhoto} bouton="Ajouter la photo" classe="btn clair" vider>{cache}
         <label>Nouvelle photo<input type="file" name="photo" accept="image/jpeg,image/png" required /></label></FormAction>
+      <h2 className="section">Vidéos</h2>
+      {videos(p).length === 0 && <p>Aucune vidéo.</p>}
+      {videos(p).map((v) => <div key={v.id}><video className="carte" src={v.src} controls playsInline preload="metadata" />
+        <FormAction action={retirerVideo} bouton="Retirer cette vidéo" classe="btn contour"><input type="hidden" name="video" value={v.id} /></FormAction></div>)}
+      <VideoProduit id={id} />
       {peut(droits, 'stock') && <><h2 className="section">Stock</h2>
         <FormAction action={bougerStock} bouton="Mettre à jour le stock" classe="btn clair" vider>{cache}
           <label>Mouvement<select name="type"><option value="entree">Arrivage (ajouter)</option><option value="sortie">Sortie (retirer)</option></select></label>

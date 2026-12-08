@@ -13,6 +13,9 @@ export function photos(p) {
   return Array.from({ length: LOCALES[nom] || 0 }, (_, i) => ({ src: `/produits/${nom}${i ? '-' + (i + 1) : ''}.jpg`, alt: i ? `${p.name}, photo ${i + 1}` : p.name }));
 }
 
+export const videos = (p) => [...(p.product_videos || [])].sort((a, b) => a.created_at.localeCompare(b.created_at))
+  .map((v) => ({ id: v.id, src: `${SUPABASE_URL}/storage/v1/object/public/product-videos/${v.storage_path}` }));
+
 export default function Photo({ p, className }) {
   const [une] = photos(p);
   return une ? <img className={className} src={une.src} alt={une.alt} loading="lazy" />
@@ -23,6 +26,7 @@ export function Galerie({ p }) {
   const autres = photos(p).slice(1);
   return <div className="galerie">
     <Photo p={p} className="grande" />
+    {videos(p).map((v) => <video key={v.src} className="grande video" src={v.src} poster={photos(p)[0]?.src} controls playsInline preload="none" aria-label={`Vidéo : ${p.name}`} />)}
     {autres.map((i) => <img key={i.src} className="grande" src={i.src} alt={i.alt} loading="lazy" />)}
   </div>;
 }
