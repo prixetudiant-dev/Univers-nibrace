@@ -2,8 +2,17 @@ import Link from 'next/link';
 import Fiche, { attribut } from '../components/Fiche';
 import Filtres from '../components/Filtres';
 import { produits } from '../lib/supabase.mjs';
+import { SITE, RESEAUX, WHATSAPP, PAIEMENTS } from '../lib/config.mjs';
 
 export const dynamic = 'force-dynamic';
+
+// Informations de la boutique lues par Google.
+const BOUTIQUE = {
+  '@context': 'https://schema.org', '@type': 'ComputerStore', '@id': SITE + '/#boutique', name: 'Univers Nibrace', url: SITE,
+  logo: SITE + '/logo.png', image: SITE + '/partage.jpg', telephone: '+' + WHATSAPP,
+  address: { '@type': 'PostalAddress', streetAddress: 'Médina, rue 37 angle Blaise Diagne', addressLocality: 'Dakar', addressCountry: 'SN' },
+  currenciesAccepted: 'XOF', paymentAccepted: PAIEMENTS, sameAs: RESEAUX.map(([, u]) => u),
+};
 
 export default async function Accueil() {
   let liste = null;
@@ -13,6 +22,7 @@ export default async function Accueil() {
     etiquettes: [p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile', !p.processor && 'Accessoires'].filter(Boolean),
   }));
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BOUTIQUE).replace(/</g, '\\u003c') }} />
     <section className="heros"><div>
       <h1>Prix étudiant, la qualité au meilleur prix</h1>
       <p>Ordinateurs portables garantis, à la Médina, Dakar. −10 % avec votre carte d’étudiant.</p>
