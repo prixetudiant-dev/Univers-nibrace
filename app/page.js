@@ -10,7 +10,7 @@ export default async function Accueil() {
   try { liste = await produits(); } catch (e) { console.error('produits', e.message); }
   const fiches = (liste || []).map((p) => ({
     id: p.id, vue: <Fiche p={p} />,
-    etiquettes: [p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile'].filter(Boolean),
+    etiquettes: [p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile', !p.processor && 'Accessoires'].filter(Boolean),
   }));
   return <>
     <section className="heros"><div>
@@ -19,7 +19,7 @@ export default async function Accueil() {
       <div className="boutons"><a className="btn blanc" href="#ordinateurs">Voir les ordinateurs</a><Link className="btn" href="/conseil">Quel ordinateur pour mon métier ?</Link></div>
     </div></section>
     <section id="ordinateurs" className="page">
-      <h2>Nos ordinateurs</h2>
+      <h2>Nos produits</h2>
       {liste === null ? <p>Le catalogue ne s’affiche pas pour le moment. Écrivez-nous sur WhatsApp.</p>
         : fiches.length ? <Filtres fiches={fiches} />
           : <p>Le catalogue arrive bientôt. Écrivez-nous sur WhatsApp pour connaître les modèles disponibles.</p>}
