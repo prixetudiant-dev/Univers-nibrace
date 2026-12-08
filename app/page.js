@@ -32,7 +32,7 @@ export default async function Accueil() {
     <section className="heros"><div><div>
       <h1>Prix étudiant, la qualité au meilleur prix</h1>
       <p>Ordinateurs portables garantis, à la Médina, Dakar. −10 % avec votre carte d’étudiant.</p>
-      <div className="boutons"><a className="btn blanc" href="#ordinateurs">Voir les ordinateurs</a><Link className="btn" href="/conseil">Quel ordinateur pour mon métier ?</Link></div>
+      <div className="boutons"><a className="btn blanc" href="#ordinateurs">Voir les ordinateurs</a><Link className="btn" href="/conseil">Quel ordinateur pour mon métier ?</Link><Link className="btn" href="/assistance">Dépannage à distance</Link></div>
     </div>
     {vitrine.length > 1 && <div className="vitrine">{vitrine.map((p) => <Link key={p.id} className="tuile" href={'/produit/' + p.slug}><Photo p={p} className="image" /><span>{p.name}</span><strong>{fcfa(prix(p))}</strong></Link>)}</div>}
     </div></section>
@@ -48,6 +48,11 @@ export default async function Accueil() {
         : fiches.length ? <Filtres fiches={fiches} />
           : <p>Le catalogue arrive bientôt. Écrivez-nous sur WhatsApp pour connaître les modèles disponibles.</p>}
     </section>
+    <section className="page"><div className="conseil">
+      <h2>Un problème avec votre ordinateur ?</h2>
+      <p>NIBRACE ASSISTANCE vous dépanne à distance, sur Windows et Mac. Un technicien intervient uniquement avec votre accord. Gratuit pour le moment.</p>
+      <Link className="btn" href="/assistance">Demander une assistance</Link>
+    </div></section>
     <section className="offre"><div>
       <h2>Étudiant ? −10 %</h2>
       <ol>
