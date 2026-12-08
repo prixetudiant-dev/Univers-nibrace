@@ -12,7 +12,7 @@ export async function seConnecter(_avant, f) {
   (await cookies()).set('equipe', s.access_token, {
     httpOnly: true, secure: process.env.NODE_ENV === 'production', sameSite: 'lax', path: '/equipe', maxAge: s.expires_in || 3600,
   });
-  redirect('/equipe');
+  redirect('/equipe/commandes');
 }
 
 export async function seDeconnecter() {

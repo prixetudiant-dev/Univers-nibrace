@@ -22,3 +22,4 @@ jobs:
           curl -s localhost:3000/ | grep -o 'catalogue[^<]*\|class="fiche"' | head -8
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' localhost:3000/api/commande)" = 400
           curl -s -o /dev/null -w '%{redirect_url}\n' localhost:3000/equipe | grep connexion
+          for p in commandes produits produits/nouveau; do curl -s -o /dev/null -w '%{redirect_url}\n' localhost:3000/equipe/$p | grep connexion; done
