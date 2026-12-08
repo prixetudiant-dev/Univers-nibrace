@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Fiche, { attribut } from '../components/Fiche';
+import BanniereAssistance from '../components/BanniereAssistance';
 import Filtres from '../components/Filtres';
 import Photo, { photos } from '../components/Photo';
 import { fcfa, prix } from '../lib/outils.mjs';
@@ -42,17 +43,13 @@ export default async function Accueil() {
       <li><strong>Paiement facile</strong><span>À la livraison, Wave, Orange Money ou espèces</span></li>
       <li><strong>Boutique à la Médina</strong><span>Rue 37 angle Blaise Diagne</span></li>
     </ul></section>
+    <BanniereAssistance />
     <section id="ordinateurs" className="page">
       <h2>Nos produits</h2>
       {liste === null ? <p>Le catalogue ne s’affiche pas pour le moment. Écrivez-nous sur WhatsApp.</p>
         : fiches.length ? <Filtres fiches={fiches} />
           : <p>Le catalogue arrive bientôt. Écrivez-nous sur WhatsApp pour connaître les modèles disponibles.</p>}
     </section>
-    <section className="page"><div className="conseil">
-      <h2>Un problème avec votre ordinateur ?</h2>
-      <p>NIBRACE ASSISTANCE vous dépanne à distance, sur Windows et Mac. Un technicien intervient uniquement avec votre accord. Gratuit pour le moment.</p>
-      <Link className="btn" href="/assistance">Demander une assistance</Link>
-    </div></section>
     <section className="offre"><div>
       <h2>Étudiant ? −10 %</h2>
       <ol>
