@@ -43,6 +43,7 @@ export default async function Page({ params }) {
       <Prix p={p} />
       {!sansRemise(p) && <p className="note">Prix étudiant accordé après <Link href="/etudiant">vérification de votre carte</Link>.</p>}
       <Actions p={p} />
+      <p><a className="btn clair" href={`https://wa.me/?text=${encodeURIComponent(`${p.name} à ${fcfa(prix(p))} chez Univers Nibrace : ${SITE}/produit/${p.slug}`)}`} target="_blank" rel="noreferrer">Partager à un ami</a></p>
       <p className="note">Paiement : {PAIEMENTS}.</p>
       {p.description && <p>{p.description}</p>}
       <h2>Caractéristiques</h2>
