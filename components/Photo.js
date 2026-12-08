@@ -3,7 +3,7 @@ import { SUPABASE_URL } from '../lib/config.mjs';
 // Photos livrées avec le site (nombre par produit), en attendant celles de la base :
 // public/produits/slug.jpg, slug-2.jpg, slug-3.jpg…
 const LOCALES = { 'dell-latitude-5300-2-en-1': 1, 'hp-elitebook-840-g7': 1, 'hp-elitebook-835-g7': 6, 'hp-elitebook-835-g8': 4, 'dell-latitude-3190-2-en-1': 5, 'acer-travelmate-spin': 4, 'hp-elitebook-840-g6': 2, 'hp-elitebook-x360-1030-g3': 4, 'casque-bluetooth-noir': 1, 'casque-logitech-h111': 1, 'macbook-pro-14-m1-pro-2021': 4, 'logitech-r400': 1, 'hub-usb-c-8-en-1': 1, 'boitier-orico-m2-usb-c': 1, 'iphone-13-128-go': 2 };
-// Vidéos livrées avec le site : public/produits/slug.mp4. Celles de la base les remplacent.
+// Vidéos livrées avec le site : public/produits/slug-muet.mp4 (sans son). Celles de la base les remplacent.
 const VIDEOS_LOCALES = ['iphone-13-128-go'];
 // Versions d'un même modèle qui partagent les mêmes photos.
 const MODELE = { 'acer-travelmate-spin-4go': 'acer-travelmate-spin', 'acer-travelmate-spin-8go': 'acer-travelmate-spin', 'hp-elitebook-840-g6-16go-512go': 'hp-elitebook-840-g6' };
@@ -20,7 +20,7 @@ export const videos = (p) => [...(p.product_videos || [])].sort((a, b) => a.crea
 
 const videosFiche = (p) => {
   const base = videos(p);
-  return base.length || !VIDEOS_LOCALES.includes(p.slug) ? base : [{ id: p.slug, src: `/produits/${p.slug}.mp4` }];
+  return base.length || !VIDEOS_LOCALES.includes(p.slug) ? base : [{ id: p.slug, src: `/produits/${p.slug}-muet.mp4` }];
 };
 
 export default function Photo({ p, className }) {
