@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { usePanier } from '../../components/Panier';
 import { fcfa, lienWhatsApp } from '../../lib/outils.mjs';
+import { PAIEMENTS } from '../../lib/config.mjs';
 
 export default function Page() {
   const { lignes, pret, fixer, vider } = usePanier();
@@ -66,6 +67,7 @@ export default function Page() {
       <label>Adresse de livraison<textarea name="adresse" required rows={2} maxLength={300} autoComplete="street-address" /></label>
       <label className="case"><input type="checkbox" name="etudiant" />Je suis étudiant(e) : je demande −10 %</label>
       <input className="piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <p className="conseil paiement"><strong>Paiement :</strong> {PAIEMENTS}. Vous réglez après confirmation de votre commande sur WhatsApp.</p>
       {etat.erreur && <p className="erreur" role="alert">{etat.erreur}</p>}
       {etat.secours && <a className="btn" href={etat.secours}>Commander sur WhatsApp</a>}
       <button className={etat.secours ? 'btn clair' : 'btn'} disabled={etat.envoi}>{etat.envoi ? 'Envoi…' : etat.secours ? 'Réessayer' : 'Commander'}</button>
