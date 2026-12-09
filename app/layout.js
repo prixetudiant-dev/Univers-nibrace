@@ -34,7 +34,7 @@ export default function Layout({ children }) {
       <nav aria-label="Réseaux sociaux">{RESEAUX.map(([n, u]) => <a key={n} className="btn blanc reseau" href={u} target="_blank" rel="noreferrer">
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
       </a>)}</nav>
-      <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
+      <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link><Link href="/proforma">Facture pro-forma</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
       <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {HORAIRES.charAt(0).toLowerCase() + HORAIRES.slice(1)}</p>
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link></nav>

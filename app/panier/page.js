@@ -79,5 +79,6 @@ export default function Page() {
       <button className={etat.secours ? 'btn clair' : 'btn'} disabled={etat.envoi}>{etat.envoi ? 'Envoi…' : etat.secours ? 'Réessayer' : 'Commander'}</button>
       <p className="note">Vos coordonnées servent uniquement à traiter votre commande.</p>
     </form>
+    <p className="note">Besoin d’un devis pour votre entreprise ou votre école ? <Link href="/proforma">Obtenir une facture pro-forma</Link></p>
   </div>;
 }
