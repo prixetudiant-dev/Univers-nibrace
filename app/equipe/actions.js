@@ -4,7 +4,7 @@ import { redirect } from 'next/navigation';
 import { changerMotDePasse, codeActif, connexion, deciderCarte, fermerSession, moi, preparerCode, verifierCode } from '../../lib/supabase.mjs';
 import { avecCode, jetonBrut, jetonEquipe, mesDroits, ouvrirSession } from '../../lib/session.mjs';
 import { estUuid, texte } from '../../lib/outils.mjs';
-import { accueil, codeValide } from '../../lib/equipe.mjs';
+import { accueil, codeValide, messageCode } from '../../lib/equipe.mjs';
 
 export async function seConnecter(_avant, f) {
   let s;
@@ -23,14 +23,12 @@ export async function seDeconnecter() {
   redirect('/equipe/connexion');
 }
 
-const CODE_FAUX = 'Code incorrect ou expiré. Essayez le code suivant.';
-
 async function valider(jeton, facteur, saisi) {
   const code = codeValide(saisi);
   if (!code) return 'Saisissez les 6 chiffres.';
   try { await ouvrirSession(await verifierCode(jeton, facteur, code)); } catch (e) {
-    if (e.statut === 429) return 'Trop d’essais. Attendez quelques minutes.';
-    return CODE_FAUX;
+    if (e.statut !== 422) console.error('code', e.statut, e.message);
+    return messageCode(e.statut);
   }
   return null;
 }
@@ -53,8 +51,10 @@ export async function activerCode() {
   try {
     const u = await moi(jeton);
     if (codeActif(u)) return { erreur: 'Le code est déjà activé. Déconnectez-vous puis reconnectez-vous.' };
+    // Une clé non confirmée existait : elle va être effacée, celle du téléphone ne marchera plus.
+    const remplacee = (u.factors || []).some((x) => x.status !== 'verified');
     const f = await preparerCode(jeton, u);
-    return { id: f.id, qr: f.totp.qr_code, cle: f.totp.secret, lien: f.totp.uri };
+    return { id: f.id, qr: f.totp.qr_code, cle: f.totp.secret, lien: f.totp.uri, remplacee };
   } catch (e) { console.error('code', e.message); return { erreur: 'Activation impossible pour le moment. Réessayez.' }; }
 }
 
