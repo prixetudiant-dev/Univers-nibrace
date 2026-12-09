@@ -97,7 +97,8 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 @keyframes clic{0%,9%{transform:scale(.2);opacity:0}11%{opacity:1}18%{transform:scale(1.8);opacity:0}78%{transform:scale(.2);opacity:0}80%{opacity:1}88%,100%{transform:scale(1.8);opacity:0}}
 .onglets{display:flex;background:#fff;border-top:1px solid #E3E8F0;border-bottom:1px solid #E3E8F0;padding:0 max(0px,calc((100% - 1168px)/2))}.onglets a:not(.btn,.marque,.ligne,.filtres a){flex:1;max-width:220px;min-height:48px;display:grid;place-items:center;font-weight:600;color:var(--nuit);background:none;-webkit-text-fill-color:currentColor;animation:none;border-bottom:3px solid transparent}.onglets a[aria-current=page]:not(.btn,.marque,.ligne,.filtres a){color:var(--bleu);border-color:var(--bleu)}
 .onglets-liste{display:flex;margin-bottom:16px;border-bottom:1px solid var(--trait)}.onglets-liste button{flex:1;max-width:220px;min-height:48px;padding:0 4px;border:0;border-bottom:3px solid transparent;margin-bottom:-1px;background:none;color:var(--gris);font:600 15px Inter,sans-serif;cursor:pointer}.onglets-liste [aria-pressed=true]{color:var(--bleu);border-color:var(--bleu)}
-/* Téléphone : 4 onglets tiennent sur une ligne, bannière Assistance plus courte */
+/* Téléphone : les 5 onglets défilent sur une ligne si besoin, bannière Assistance plus courte */
+@media(max-width:480px){.onglets{overflow-x:auto;scrollbar-width:none}.onglets::-webkit-scrollbar{display:none}.onglets a:not(.btn,.marque,.ligne,.filtres a){flex:1 0 auto;padding:0 12px;white-space:nowrap}}
 @media(max-width:480px){.onglets a:not(.btn,.marque,.ligne,.filtres a){font-size:14px}.onglets-liste button{font-size:14px}}
 @media(max-width:799px){.banniere .cadre{display:none}}
 /* Accueil : engagements en cartes avec icônes, catégories et filtres sur une ligne qui défile */
