@@ -1,41 +1,38 @@
 import Link from 'next/link';
-import { HORAIRES, MAPS, PAIEMENTS, REMISE, WHATSAPP_AFFICHE } from '../../lib/config.mjs';
+import { PAIEMENTS, HORAIRES, WHATSAPP_AFFICHE, MAPS } from '../../lib/config.mjs';
+import { lienWhatsApp } from '../../lib/outils.mjs';
 
-export const metadata = { title: 'Conditions de vente', description: 'Prix, paiement, livraison, retour sous 24 heures et garantie de 6 mois chez Univers Nibrace, à la Médina, Dakar.' };
+export const metadata = {
+  title: 'Conditions de vente, garantie et retours',
+  description: 'Garantie 6 mois sur les ordinateurs, retour sous 24 heures, paiement à la livraison, Wave ou Orange Money. Univers Nibrace, Médina, Dakar.',
+};
 
-export default function Page() {
-  return <div className="page etroite">
+export default function Conditions() {
+  return <div className="page texte">
     <h1>Conditions de vente</h1>
     <p>Ces conditions s’appliquent à tous les achats chez Univers Nibrace, en boutique, sur ce site ou sur WhatsApp.</p>
 
-    <section className="section">
-      <h2>Retour sous 24 heures</h2>
-      <p>Vous pouvez nous rapporter votre produit dans les 24 heures qui suivent l’achat ou la livraison :</p>
-      <ul>
-        <li>s’il ne correspond pas à ce que vous avez vu (photos, description, caractéristiques) ;</li>
-        <li>ou s’il ne fonctionne pas.</li>
-      </ul>
-      <p>Prévenez-nous sur WhatsApp au {WHATSAPP_AFFICHE} et rapportez le produit en boutique, complet, avec sa facture.</p>
-    </section>
+    <h2>Retour sous 24 heures</h2>
+    <p>Vous pouvez nous rapporter un produit dans les <strong>24 heures</strong> qui suivent l’achat ou la livraison :</p>
+    <ul>
+      <li>s’il ne correspond pas à ce que vous avez vu sur le site, sur nos réseaux ou en boutique ;</li>
+      <li>ou s’il ne fonctionne pas.</li>
+    </ul>
+    <p>Prévenez-nous d’abord sur <a href={lienWhatsApp('Bonjour Univers Nibrace, je souhaite retourner un produit acheté le ')}>WhatsApp ({WHATSAPP_AFFICHE})</a>, puis rapportez le produit en boutique avec tous ses accessoires.</p>
 
-    <section className="section">
-      <h2>Garantie</h2>
-      <p>Nos ordinateurs sont garantis 6 mois. La garantie est indiquée sur votre facture : gardez-la, elle vous sera demandée.</p>
-    </section>
+    <h2>Garantie</h2>
+    <p>Tous nos ordinateurs sont garantis <strong>6 mois</strong>. La durée de garantie de chaque produit est indiquée sur sa fiche. Gardez votre facture : elle sert de preuve d’achat.</p>
 
-    <section className="section">
-      <h2>Prix</h2>
-      <p>Les prix sont affichés en francs CFA (FCFA). Le prix étudiant (−{REMISE} %) est accordé après vérification de votre <Link href="/etudiant">carte d’étudiant</Link> ; il ne s’applique pas aux téléphones.</p>
-    </section>
+    <h2>Prix et paiement</h2>
+    <p>Les prix sont indiqués en francs CFA (FCFA), hors frais de livraison. Paiement : {PAIEMENTS}.</p>
 
-    <section className="section">
-      <h2>Commande, paiement et livraison</h2>
-      <p>Vous commandez sur ce site, sur WhatsApp ou en boutique ; nous confirmons avec vous la disponibilité du produit. Paiement : {PAIEMENTS}. Nous livrons à Dakar : le délai et les frais de livraison vous sont confirmés au moment de la commande.</p>
-    </section>
+    <h2>Prix étudiant</h2>
+    <p>La remise de 10 % est accordée après vérification de votre carte d’étudiant. Elle ne s’applique pas aux téléphones. <Link href="/etudiant">En savoir plus.</Link></p>
 
-    <section className="section">
-      <h2>Nous trouver</h2>
-      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar (<a href={MAPS} target="_blank" rel="noreferrer">voir sur Google Maps</a>). Ouvert {HORAIRES.charAt(0).toLowerCase() + HORAIRES.slice(1)}. WhatsApp : {WHATSAPP_AFFICHE}.</p>
-    </section>
+    <h2>Commande et livraison</h2>
+    <p>Les commandes passées sur le site sont confirmées sur WhatsApp. Vos articles sont réservés 48 heures. Nous livrons à Dakar.</p>
+
+    <h2>Boutique</h2>
+    <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar (<a href={MAPS} target="_blank" rel="noreferrer">voir sur Google Maps</a>). {HORAIRES}.</p>
   </div>;
 }

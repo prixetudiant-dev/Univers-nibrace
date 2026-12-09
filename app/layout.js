@@ -37,6 +37,7 @@ export default function Layout({ children }) {
       <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
       <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {HORAIRES.charAt(0).toLowerCase() + HORAIRES.slice(1)}</p>
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
+      <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link></nav>
       <Link href="/equipe">Espace équipe</Link>
     </div></footer>
   </PanierProvider></body></html>;
