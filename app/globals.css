@@ -117,3 +117,9 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 .filtres.defile>*{flex:none;white-space:nowrap;padding:9px 14px;font-size:14px}
 @media(max-width:699px){.atouts li{flex-direction:column;align-items:flex-start;gap:8px}.atouts svg{width:40px;height:40px;padding:9px}}
 @media(min-width:700px){.atouts li{padding:14px 16px}.onglets-liste,.filtres.defile{margin-left:0;margin-right:0;padding-left:0;padding-right:0;flex-wrap:wrap}}
+
+/* Recherche : loupe dans l'en-tête, formulaire sur /recherche */
+.tete-droite{display:flex;align-items:center;gap:6px}
+.lien-recherche{min-height:44px;min-width:44px;display:flex;align-items:center;justify-content:center;gap:8px;padding:0 10px;color:var(--nuit);font-weight:600;text-decoration:none;border-radius:10px}.lien-recherche:hover{background:var(--clair)}
+@media(max-width:480px){.lien-recherche span{display:none}}
+.recherche{display:flex;gap:8px;margin:0 0 20px;max-width:640px}.recherche input{flex:1;min-height:48px;padding:0 14px;border:1px solid var(--trait);border-radius:10px;font:16px Inter,sans-serif;color:var(--nuit);background:#fff}

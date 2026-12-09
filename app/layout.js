@@ -23,7 +23,7 @@ export const metadata = {
 
 export default function Layout({ children }) {
   return <html lang="fr"><body><PanierProvider>
-    <header className="tete"><Link href="/" className="marque"><img src="/logo.png" alt="" width="38" height="36" />UNIVERS NIBRACE</Link><LienPanier /></header>
+    <header className="tete"><Link href="/" className="marque"><img src="/logo.png" alt="" width="38" height="36" />UNIVERS NIBRACE</Link><div className="tete-droite"><Link href="/recherche" className="lien-recherche" aria-label="Rechercher un produit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg><span>Rechercher</span></Link><LienPanier /></div></header>
     <Onglets />
     <Visite />
     <Retour />
