@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import Fiche from '../../../components/Fiche';
 import { PAGES, produitsDe } from '../../../lib/pages.mjs';
-import { PAIEMENTS } from '../../../lib/config.mjs';
+import { PAIEMENTS, MAPS } from '../../../lib/config.mjs';
 import { lienWhatsApp } from '../../../lib/outils.mjs';
 import { produits } from '../../../lib/supabase.mjs';
 
@@ -35,7 +35,7 @@ export default async function Page({ params }) {
     </section>
     <section className="section">
       <h2>Acheter à Dakar</h2>
-      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne. Paiement : {PAIEMENTS}. {!c.telephone && <Link href="/etudiant">−10 % avec une carte d’étudiant vérifiée.</Link>}</p>
+      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne (<a href={MAPS} target="_blank" rel="noreferrer">voir sur Google Maps</a>). Paiement : {PAIEMENTS}. {!c.telephone && <Link href="/etudiant">−10 % avec une carte d’étudiant vérifiée.</Link>}</p>
     </section>
   </div>;
 }
