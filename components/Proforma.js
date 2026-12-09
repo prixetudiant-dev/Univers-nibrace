@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { usePanier } from './Panier';
 import { fcfa } from '../lib/outils.mjs';
 import { ADRESSE, WHATSAPP_AFFICHE, SITE, HORAIRES } from '../lib/config.mjs';
@@ -20,6 +20,19 @@ export default function Proforma({ catalogue, erreur }) {
   const [avecTva, setAvecTva] = useState(false);
   const [doc, setDoc] = useState(null);
   const [alerte, setAlerte] = useState('');
+  const cadre = useRef(null);
+
+  // Sur téléphone, la feuille A4 est réduite pour tenir dans l'écran (l'impression reste en A4).
+  useEffect(() => {
+    if (!doc || !cadre.current) return;
+    const ajuster = () => {
+      const f = cadre.current?.firstElementChild;
+      if (f) f.style.zoom = String(Math.min(1, cadre.current.clientWidth / 794));
+    };
+    ajuster();
+    window.addEventListener('resize', ajuster);
+    return () => window.removeEventListener('resize', ajuster);
+  }, [doc]);
 
   // Reprend le panier du site, avec les prix de la base (pas ceux gardés dans le navigateur).
   useEffect(() => {
@@ -61,7 +74,7 @@ export default function Proforma({ catalogue, erreur }) {
         <button className="btn" onClick={() => window.print()}>Télécharger en PDF / Imprimer</button>
       </div>
       <p className="note pf-barre">Sur téléphone, choisissez « Enregistrer en PDF » dans la fenêtre d’impression.</p>
-      <div className="pf-cadre"><article className="pf-feuille">
+      <div className="pf-cadre" ref={cadre}><article className="pf-feuille">
         <header className="pf-tete">
           <img src="/proforma/logo.jpg" alt="Univers Nibrace, prix étudiant, la qualité au meilleur prix" width="600" height="671" />
           <div className="pf-titre"><h1>FACTURE PRO-FORMA</h1><p>N° <b>{doc.numero}</b><br />Date : {date(doc.date)}<br />Valable jusqu’au : {date(doc.valable)}</p></div>

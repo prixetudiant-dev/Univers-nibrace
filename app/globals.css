@@ -150,5 +150,5 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
   body:has(.pf-feuille) :is(.tete,.onglets,body>footer,.pf-barre){display:none!important}
   body:has(.pf-feuille) main{min-height:0}
   .pf-zone{padding:0}.pf-cadre{overflow:visible;padding:0}
-  .pf-feuille{box-shadow:none;width:210mm;min-height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pf-feuille{zoom:1!important;box-shadow:none;width:210mm;min-height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
