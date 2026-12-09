@@ -5,7 +5,7 @@ import Filtres from '../components/Filtres';
 import Photo, { photos } from '../components/Photo';
 import { fcfa, prix } from '../lib/outils.mjs';
 import { produits } from '../lib/supabase.mjs';
-import { SITE, CATEGORIE_IMPRIMANTES, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS, MAPS } from '../lib/config.mjs';
+import { SITE, CATEGORIE_IMPRIMANTES, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS, MAPS, GEO } from '../lib/config.mjs';
 import { ordi, tablette } from '../lib/pages.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ const BOUTIQUE = {
   '@context': 'https://schema.org', '@type': 'ComputerStore', '@id': SITE + '/#boutique', name: 'Univers Nibrace', url: SITE,
   logo: SITE + '/logo.png', image: SITE + '/partage.jpg', telephone: '+' + WHATSAPP,
   address: { '@type': 'PostalAddress', streetAddress: 'Médina, rue 37 angle Blaise Diagne', addressLocality: 'Dakar', addressCountry: 'SN' },
-  hasMap: MAPS,
+  hasMap: MAPS, geo: { '@type': 'GeoCoordinates', ...GEO },
   openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '20:00' }], currenciesAccepted: 'XOF', paymentAccepted: PAIEMENTS, sameAs: RESEAUX.map(([, u]) => u),
 };
 
