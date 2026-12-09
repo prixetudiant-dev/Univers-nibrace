@@ -31,7 +31,7 @@ export default async function Page({ params }) {
     <section className="section">
       <h2>Bien choisir</h2>
       <ul>{c.conseils.map((t) => <li key={t}>{t}</li>)}</ul>
-      {!c.telephone && <p>Pas sûr de votre choix ? <Link href="/conseil">Trouvez l’ordinateur qu’il vous faut.</Link></p>}
+      {!c.telephone && !c.sansConseil && <p>Pas sûr de votre choix ? <Link href="/conseil">Trouvez l’ordinateur qu’il vous faut.</Link></p>}
     </section>
     <section className="section">
       <h2>Acheter à Dakar</h2>

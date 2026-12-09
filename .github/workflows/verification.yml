@@ -15,7 +15,7 @@ jobs:
       - name: Les pages répondent
         run: |
           npx next start -p 3000 & sleep 6
-          for p in / /panier /etudiant /conseil /assistance /robots.txt /sitemap.xml /produit/hp-elitebook-840-g7 /ordinateurs/ordinateur-portable-dakar /ordinateurs/iphone-dakar /ordinateurs/pc-portable-etudiant-dakar /ordinateurs/macbook-dakar /ordinateurs/hp-elitebook-dakar /ordinateurs/pc-tactile-dakar /equipe/connexion; do
+          for p in / /panier /etudiant /conseil /assistance /robots.txt /sitemap.xml /produit/hp-elitebook-840-g7 /ordinateurs/ordinateur-portable-dakar /ordinateurs/accessoires-dakar /ordinateurs/imprimante-dakar /ordinateurs/iphone-dakar /ordinateurs/pc-portable-etudiant-dakar /ordinateurs/macbook-dakar /ordinateurs/hp-elitebook-dakar /ordinateurs/pc-tactile-dakar /equipe/connexion; do
             echo "$p $(curl -s -o /tmp/p.html -w '%{http_code}' localhost:3000$p)"; curl -sf -o /dev/null localhost:3000$p
           done
           curl -s localhost:3000/ | grep -o 'google-site-verification" content="[^"]*'

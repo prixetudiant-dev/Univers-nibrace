@@ -5,7 +5,7 @@ import Filtres from '../components/Filtres';
 import Photo, { photos } from '../components/Photo';
 import { fcfa, prix } from '../lib/outils.mjs';
 import { produits } from '../lib/supabase.mjs';
-import { SITE, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS } from '../lib/config.mjs';
+import { SITE, CATEGORIE_IMPRIMANTES, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS } from '../lib/config.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,7 +27,8 @@ export default async function Accueil() {
   const vitrine = [...new Map(tries.filter((p) => p.processor && p.available_quantity > 0 && photos(p).length).map((p) => [p.brand, p])).values()].slice(0, 4);
   const fiches = tries.map((p) => ({
     id: p.id, vue: <Fiche p={p} />,
-    etiquettes: [p.processor && 'Ordinateurs', p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile', !p.processor && (p.category_id === CATEGORIE_TELEPHONES ? 'Téléphones' : 'Accessoires')].filter(Boolean),
+    onglet: p.processor ? 'Ordinateurs' : p.category_id === CATEGORIE_TELEPHONES ? 'Téléphones' : p.category_id === CATEGORIE_IMPRIMANTES ? 'Imprimantes' : 'Accessoires',
+    etiquettes: p.processor ? [p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile'].filter(Boolean) : [],
   }));
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BOUTIQUE).replace(/</g, '\\u003c') }} />
