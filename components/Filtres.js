@@ -21,9 +21,9 @@ export default function Filtres({ fiches }) {
   const choix = ['Tous', ...new Set(dans.flatMap((x) => x.etiquettes))];
   return <>
     {onglets.length > 1 && <div className="onglets-liste" role="group" aria-label="Catégorie">
-      {onglets.map((t) => <button key={t} aria-pressed={t === o} onClick={() => { setO(t); setF('Tous'); }}>{t} ({fiches.filter((x) => x.onglet === t).length})</button>)}
+      {onglets.map((t) => <button key={t} aria-pressed={t === o} onClick={() => { setO(t); setF('Tous'); }}>{t}<span>{fiches.filter((x) => x.onglet === t).length}</span></button>)}
     </div>}
-    {choix.length > 2 && <div className="filtres" role="group" aria-label="Filtrer">
+    {choix.length > 2 && <div className="filtres defile" role="group" aria-label="Filtrer">
       {choix.map((c) => <button key={c} aria-pressed={c === f} onClick={() => setF(c)}>{c}</button>)}
     </div>}
     <div className="grille" ref={grille}>{dans.filter((x) => f === 'Tous' || x.etiquettes.includes(f)).map((x) => <div key={x.id}>{x.vue}</div>)}</div>

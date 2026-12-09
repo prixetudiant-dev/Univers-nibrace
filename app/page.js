@@ -18,6 +18,14 @@ const BOUTIQUE = {
   currenciesAccepted: 'XOF', paymentAccepted: PAIEMENTS, sameAs: RESEAUX.map(([, u]) => u),
 };
 
+// Engagements affichés sous le titre : titre, texte, icône, couleur.
+const ATOUTS = [
+  ['Garantie 6 mois', 'Sur tous nos ordinateurs', <><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></>, 'bleu'],
+  ['−10 % étudiant', 'Carte vérifiée, hors téléphones', <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" /></>, 'corail'],
+  ['Paiement facile', 'Livraison, Wave, Orange Money, espèces', <><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18M7 15h3" /></>, 'vert'],
+  ['Boutique à la Médina', 'Rue 37 angle Blaise Diagne', <><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></>, 'nuit'],
+];
+
 export default async function Accueil() {
   let liste = null;
   try { liste = await produits(); } catch (e) { console.error('produits', e.message); }
@@ -41,13 +49,13 @@ export default async function Accueil() {
     {vitrine.length > 1 && <div className="vitrine">{vitrine.map((p) => <Link key={p.id} className="tuile" href={'/produit/' + p.slug}><Photo p={p} className="image" /><span>{p.name}</span><strong>{fcfa(prix(p))}</strong></Link>)}</div>}
     </div></section>
     <section className="atouts" aria-label="Nos engagements"><ul>
-      <li><strong>Garantie 6 mois</strong><span>Sur tous nos ordinateurs</span></li>
-      <li><strong>−10 % étudiant</strong><span>Avec une carte vérifiée, hors téléphones</span></li>
-      <li><strong>Paiement facile</strong><span>À la livraison, Wave, Orange Money ou espèces</span></li>
-      <li><strong>Boutique à la Médina</strong><span>Rue 37 angle Blaise Diagne</span></li>
+      {ATOUTS.map(([titre, texte, icone, couleur]) => <li key={titre} className={couleur}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">{icone}</svg><div><strong>{titre}</strong><span>{texte}</span></div>
+      </li>)}
     </ul></section>
     <section id="ordinateurs" className="page">
       <h2>Nos produits</h2>
+      <p className="sous-titre">Prix en FCFA, prix étudiant affiché sur chaque produit.</p>
       {liste === null ? <p>Le catalogue ne s’affiche pas pour le moment. Écrivez-nous sur WhatsApp.</p>
         : fiches.length ? <Filtres fiches={fiches} />
           : <p>Le catalogue arrive bientôt. Écrivez-nous sur WhatsApp pour connaître les modèles disponibles.</p>}
