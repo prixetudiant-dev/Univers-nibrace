@@ -4,11 +4,17 @@ import { SUPABASE_URL } from '../lib/config.mjs';
 // public/produits/slug.jpg, slug-2.jpg, slug-3.jpg…
 const LOCALES = { 'dell-latitude-5300-2-en-1': 1, 'hp-elitebook-840-g7': 1, 'hp-elitebook-835-g7': 6, 'hp-elitebook-835-g8': 4, 'dell-latitude-3190-2-en-1': 5, 'acer-travelmate-spin': 4, 'hp-elitebook-840-g6': 2, 'hp-elitebook-x360-1030-g3': 4, 'casque-bluetooth-noir': 1, 'casque-logitech-h111': 1, 'macbook-pro-14-m1-pro-2021': 4, 'logitech-r400': 1, 'hub-usb-c-8-en-1': 1, 'boitier-orico-m2-usb-c': 1, 'iphone-13-128-go': 2,
   'haut-parleurs-hotmai-ht-919': 1, 'haut-parleurs-k2036': 1, 'casque-micro-usb': 1, 'casque-micro-jack': 1, 'casque-jiaminye': 1, 'routeur-tenda-f3': 1, 'lampadaire-solaire-camera-4g': 1, 'camera-solaire-4g': 1, 'hub-usb-c-11-en-1': 2, 'adaptateur-hdmi-vga': 1, 'cable-sata-usb': 1, 'table-appoint-ordinateur': 1, 'support-ordinateur-pliable': 1, 'box-tv-mx10': 1, 'mousse-nettoyante-handboss': 1, 'galaxy-tab-s6-lite-4g': 4,
-  'antivirus-kaspersky-standard-4-appareils': 2, 'refroidisseur-ordinateur-portable-n88': 1, 'clavier-usb-kb-01': 1, 'dell-latitude-7400-tactile': 5 };
+  'antivirus-kaspersky-standard-4-appareils': 2, 'refroidisseur-ordinateur-portable-n88': 1, 'clavier-usb-kb-01': 1, 'dell-latitude-7400-tactile': 5,
+  'chargeurs-dell-usb-c': 1, 'chargeurs-hp-classique': 1, 'chargeurs-hp-usb-c': 1, 'chargeurs-lenovo-classique': 1, 'chargeurs-lenovo-usb-c': 1 };
 // Vidéos livrées avec le site : public/produits/slug-muet.mp4 (sans son). Celles de la base les remplacent.
 const VIDEOS_LOCALES = ['iphone-13-128-go', 'acer-travelmate-spin-4go', 'galaxy-tab-s6-lite-4g'];
 // Versions d'un même modèle qui partagent les mêmes photos.
-const MODELE = { 'acer-travelmate-spin-4go': 'acer-travelmate-spin', 'acer-travelmate-spin-8go': 'acer-travelmate-spin', 'hp-elitebook-840-g6-16go-512go': 'hp-elitebook-840-g6' };
+const MODELE = { 'acer-travelmate-spin-4go': 'acer-travelmate-spin', 'acer-travelmate-spin-8go': 'acer-travelmate-spin', 'hp-elitebook-840-g6-16go-512go': 'hp-elitebook-840-g6',
+  'chargeur-dell-usb-c-65w': 'chargeurs-dell-usb-c', 'chargeur-dell-usb-c-90w': 'chargeurs-dell-usb-c', 'chargeur-dell-usb-c-130w': 'chargeurs-dell-usb-c',
+  'chargeur-hp-classique-65w': 'chargeurs-hp-classique', 'chargeur-hp-classique-120w': 'chargeurs-hp-classique', 'chargeur-hp-classique-150w': 'chargeurs-hp-classique', 'chargeur-hp-classique-200w': 'chargeurs-hp-classique',
+  'chargeur-hp-usb-c-65w': 'chargeurs-hp-usb-c', 'chargeur-hp-usb-c-90w': 'chargeurs-hp-usb-c',
+  'chargeur-lenovo-classique-90w': 'chargeurs-lenovo-classique', 'chargeur-lenovo-classique-170w': 'chargeurs-lenovo-classique', 'chargeur-lenovo-classique-230w': 'chargeurs-lenovo-classique',
+  'chargeur-lenovo-usb-c-65w': 'chargeurs-lenovo-usb-c', 'chargeur-lenovo-usb-c-100w': 'chargeurs-lenovo-usb-c' };
 
 export function photos(p) {
   const base = [...(p.product_images || [])].sort((a, b) => a.sort_order - b.sort_order);
