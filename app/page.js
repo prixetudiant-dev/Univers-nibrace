@@ -6,6 +6,7 @@ import Photo, { photos } from '../components/Photo';
 import { fcfa, prix } from '../lib/outils.mjs';
 import { produits } from '../lib/supabase.mjs';
 import { SITE, CATEGORIE_IMPRIMANTES, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS } from '../lib/config.mjs';
+import { ordi, tablette } from '../lib/pages.mjs';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,15 +21,15 @@ const BOUTIQUE = {
 export default async function Accueil() {
   let liste = null;
   try { liste = await produits(); } catch (e) { console.error('produits', e.message); }
-  // Les ordinateurs d'abord, puis les téléphones, puis les accessoires.
-  const rang = (p) => (p.processor ? 0 : p.category_id === CATEGORIE_TELEPHONES ? 1 : 2);
+  // Les ordinateurs d'abord, puis les tablettes, les téléphones et les accessoires.
+  const rang = (p) => (ordi(p) ? 0 : tablette(p) ? 1 : p.category_id === CATEGORIE_TELEPHONES ? 2 : 3);
   const tries = [...(liste || [])].sort((a, b) => rang(a) - rang(b));
   // Vitrine : un ordinateur disponible par marque.
-  const vitrine = [...new Map(tries.filter((p) => p.processor && p.available_quantity > 0 && photos(p).length).map((p) => [p.brand, p])).values()].slice(0, 4);
+  const vitrine = [...new Map(tries.filter((p) => ordi(p) && p.available_quantity > 0 && photos(p).length).map((p) => [p.brand, p])).values()].slice(0, 4);
   const fiches = tries.map((p) => ({
     id: p.id, vue: <Fiche p={p} />,
-    onglet: p.processor ? 'Ordinateurs' : p.category_id === CATEGORIE_TELEPHONES ? 'Téléphones' : p.category_id === CATEGORIE_IMPRIMANTES ? 'Imprimantes' : 'Accessoires',
-    etiquettes: p.processor ? [p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile'].filter(Boolean) : [],
+    onglet: ordi(p) ? 'Ordinateurs' : tablette(p) ? 'Tablettes' : p.category_id === CATEGORIE_TELEPHONES ? 'Téléphones' : p.category_id === CATEGORIE_IMPRIMANTES ? 'Imprimantes' : 'Accessoires',
+    etiquettes: ordi(p) ? [p.brand, /tactile/i.test(attribut(p, 'Écran') || '') && 'Tactile'].filter(Boolean) : [],
   }));
   return <>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(BOUTIQUE).replace(/</g, '\\u003c') }} />
@@ -45,13 +46,13 @@ export default async function Accueil() {
       <li><strong>Paiement facile</strong><span>À la livraison, Wave, Orange Money ou espèces</span></li>
       <li><strong>Boutique à la Médina</strong><span>Rue 37 angle Blaise Diagne</span></li>
     </ul></section>
-    <BanniereAssistance />
     <section id="ordinateurs" className="page">
       <h2>Nos produits</h2>
       {liste === null ? <p>Le catalogue ne s’affiche pas pour le moment. Écrivez-nous sur WhatsApp.</p>
         : fiches.length ? <Filtres fiches={fiches} />
           : <p>Le catalogue arrive bientôt. Écrivez-nous sur WhatsApp pour connaître les modèles disponibles.</p>}
     </section>
+    <BanniereAssistance />
     <section className="offre"><div>
       <h2>Étudiant ? −10 %</h2>
       <ol>
