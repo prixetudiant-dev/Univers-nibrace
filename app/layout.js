@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { siFacebook, siInstagram, siTiktok } from 'simple-icons';
 import { PanierProvider, LienPanier } from '../components/Panier';
 import Onglets from '../components/Onglets';
+import Visite from '../components/Visite';
 import Retour from '../components/Retour';
 import { SITE, RESEAUX, WHATSAPP_AFFICHE } from '../lib/config.mjs';
 import { lienWhatsApp } from '../lib/outils.mjs';
@@ -24,6 +25,7 @@ export default function Layout({ children }) {
   return <html lang="fr"><body><PanierProvider>
     <header className="tete"><Link href="/" className="marque"><img src="/logo.png" alt="" width="38" height="36" />UNIVERS NIBRACE</Link><LienPanier /></header>
     <Onglets />
+    <Visite />
     <Retour />
     <main>{children}</main>
     <footer><div>
