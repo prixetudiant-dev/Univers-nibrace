@@ -4,7 +4,7 @@ import { lienWhatsApp } from '../../lib/outils.mjs';
 
 export const metadata = {
   title: 'Conditions de vente, garantie et retours',
-  description: 'Garantie 6 mois sur les ordinateurs, retour sous 24 heures, paiement à la livraison, Wave ou Orange Money. Univers Nibrace, Médina, Dakar.',
+  description: 'Garantie 6 mois sur les ordinateurs, retour sous 24 heures (échange ou remboursement), paiement à la livraison, Wave ou Orange Money. Univers Nibrace, Médina, Dakar.',
 };
 
 export default function Conditions() {
@@ -18,7 +18,7 @@ export default function Conditions() {
       <li>s’il ne correspond pas à ce que vous avez vu sur le site, sur nos réseaux ou en boutique ;</li>
       <li>ou s’il ne fonctionne pas.</li>
     </ul>
-    <p>Prévenez-nous d’abord sur <a href={lienWhatsApp('Bonjour Univers Nibrace, je souhaite retourner un produit acheté le ')}>WhatsApp ({WHATSAPP_AFFICHE})</a>, puis rapportez le produit en boutique avec tous ses accessoires.</p>
+    <p>Prévenez-nous d’abord sur <a href={lienWhatsApp('Bonjour Univers Nibrace, je souhaite retourner un produit acheté le ')}>WhatsApp ({WHATSAPP_AFFICHE})</a>, puis rapportez le produit en boutique avec tous ses accessoires. Nous vous proposons alors un <strong>échange ou un remboursement</strong>.</p>
 
     <h2>Garantie</h2>
     <p>Tous nos ordinateurs sont garantis <strong>6 mois</strong>. La durée de garantie de chaque produit est indiquée sur sa fiche. Gardez votre facture : elle sert de preuve d’achat.</p>
@@ -30,7 +30,7 @@ export default function Conditions() {
     <p>La remise de 10 % est accordée après vérification de votre carte d’étudiant. Elle ne s’applique pas aux téléphones. <Link href="/etudiant">En savoir plus.</Link></p>
 
     <h2>Commande et livraison</h2>
-    <p>Les commandes passées sur le site sont confirmées sur WhatsApp. Vos articles sont réservés 48 heures. Nous livrons à Dakar.</p>
+    <p>Les commandes passées sur le site sont confirmées sur WhatsApp. Vos articles sont réservés 48 heures. Nous livrons à Dakar. Les frais de livraison dépendent de votre quartier : nous vous les indiquons sur WhatsApp avant de confirmer la commande.</p>
 
     <h2>Boutique</h2>
     <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar (<a href={MAPS} target="_blank" rel="noreferrer">voir sur Google Maps</a>). {HORAIRES}.</p>
