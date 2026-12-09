@@ -100,3 +100,19 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 /* Téléphone : 4 onglets tiennent sur une ligne, bannière Assistance plus courte */
 @media(max-width:480px){.onglets a:not(.btn,.marque,.ligne,.filtres a){font-size:14px}.onglets-liste button{font-size:14px}}
 @media(max-width:799px){.banniere .cadre{display:none}}
+/* Accueil : engagements en cartes avec icônes, catégories et filtres sur une ligne qui défile */
+.atouts{background:var(--fond);border:0}.atouts ul{gap:10px;padding-top:18px;padding-bottom:4px}
+.atouts li{flex-direction:row;align-items:center;gap:12px;border:0;padding:12px;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgb(11 31 68/.06),0 6px 18px rgb(11 31 68/.06)}
+.atouts li div{display:flex;flex-direction:column;min-width:0}.atouts strong{font-size:15px;line-height:1.25}.atouts span{font-size:13px;line-height:1.35}
+.atouts svg{width:44px;height:44px;flex:none;padding:10px;border-radius:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.atouts .bleu svg{background:#E6EDFC;color:var(--bleu)}.atouts .corail svg{background:#FFE9E4;color:var(--corail)}.atouts .vert svg{background:#DCFCE7;color:#15803D}.atouts .nuit svg{background:#E2E8F0;color:var(--nuit)}
+#ordinateurs h2{margin-bottom:4px}.sous-titre{margin:0 0 14px;color:var(--gris);font-size:14px}
+.onglets-liste,.filtres.defile{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px;scroll-padding:16px}
+.onglets-liste::-webkit-scrollbar,.filtres.defile::-webkit-scrollbar{display:none}
+.onglets-liste{gap:8px;border:0;margin-bottom:12px}
+.onglets-liste button{flex:none;max-width:none;min-height:46px;display:inline-flex;align-items:center;gap:8px;padding:0 16px;border:1px solid var(--trait);border-radius:99px;margin:0;background:#fff;color:var(--nuit);font-size:15px;white-space:nowrap}
+.onglets-liste button span{min-width:24px;padding:1px 7px;border-radius:99px;background:var(--clair);color:var(--bleu);font-size:13px;text-align:center}
+.onglets-liste [aria-pressed=true]{background:var(--bleu);border-color:var(--bleu);color:#fff}.onglets-liste [aria-pressed=true] span{background:rgb(255 255 255/.22);color:#fff}
+.filtres.defile>*{flex:none;white-space:nowrap;padding:9px 14px;font-size:14px}
+@media(max-width:699px){.atouts li{flex-direction:column;align-items:flex-start;gap:8px}.atouts svg{width:40px;height:40px;padding:9px}}
+@media(min-width:700px){.atouts li{padding:14px 16px}.onglets-liste,.filtres.defile{margin-left:0;margin-right:0;padding-left:0;padding-right:0;flex-wrap:wrap}}
