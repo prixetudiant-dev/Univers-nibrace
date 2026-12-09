@@ -1,8 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-// Chaque enfant porte ses étiquettes (marque, « Tactile »).
+// Chaque fiche a un onglet (Ordinateurs, Accessoires…) et des étiquettes (marque, « Tactile »).
 export default function Filtres({ fiches }) {
+  const onglets = [...new Set(fiches.map((x) => x.onglet))];
+  const [o, setO] = useState(onglets[0]);
   const [f, setF] = useState('Tous');
   const grille = useRef(null);
   // Chaque carte monte en douceur quand elle arrive à l'écran.
@@ -14,12 +16,16 @@ export default function Filtres({ fiches }) {
     }));
     [...grille.current.children].forEach((c) => vu.observe(c));
     return () => vu.disconnect();
-  }, [f]);
-  const choix = ['Tous', ...new Set(fiches.flatMap((x) => x.etiquettes))];
+  }, [o, f]);
+  const dans = fiches.filter((x) => x.onglet === o);
+  const choix = ['Tous', ...new Set(dans.flatMap((x) => x.etiquettes))];
   return <>
+    {onglets.length > 1 && <div className="onglets-liste" role="group" aria-label="Catégorie">
+      {onglets.map((t) => <button key={t} aria-pressed={t === o} onClick={() => { setO(t); setF('Tous'); }}>{t} ({fiches.filter((x) => x.onglet === t).length})</button>)}
+    </div>}
     {choix.length > 2 && <div className="filtres" role="group" aria-label="Filtrer">
       {choix.map((c) => <button key={c} aria-pressed={c === f} onClick={() => setF(c)}>{c}</button>)}
     </div>}
-    <div className="grille" ref={grille}>{fiches.filter((x) => f === 'Tous' || x.etiquettes.includes(f)).map((x) => <div key={x.id}>{x.vue}</div>)}</div>
+    <div className="grille" ref={grille}>{dans.filter((x) => f === 'Tous' || x.etiquettes.includes(f)).map((x) => <div key={x.id}>{x.vue}</div>)}</div>
   </>;
 }
