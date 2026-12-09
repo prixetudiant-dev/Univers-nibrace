@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { cartes } from '../../lib/supabase.mjs';
-import { jetonEquipe, mesDroits } from '../../lib/session.mjs';
+import { jetonEquipe, mesDroits, peut } from '../../lib/session.mjs';
+import { accueil } from '../../lib/equipe.mjs';
 import MenuEquipe from '../../components/MenuEquipe';
 import { seDeconnecter } from './actions';
 
@@ -12,6 +13,7 @@ const ETATS = { en_attente: 'Vérifier', validee: 'Validée', refusee: 'Refusée
 export default async function Page({ searchParams }) {
   const jeton = await jetonEquipe();
   const droits = await mesDroits(jeton);
+  if (!peut(droits, 'cartes_etudiant')) redirect(accueil(droits));
   const traitees = (await searchParams).vue === 'traitees';
   let liste;
   try { liste = await cartes(jeton); } catch (e) { if (e.statut === 401) redirect('/equipe/connexion'); throw e; }

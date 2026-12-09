@@ -1,10 +1,10 @@
 'use server';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
-import { codeActif, connexion, deciderCarte, fermerSession, moi, preparerCode, verifierCode } from '../../lib/supabase.mjs';
-import { avecCode, jetonBrut, jetonEquipe, ouvrirSession } from '../../lib/session.mjs';
+import { changerMotDePasse, codeActif, connexion, deciderCarte, fermerSession, moi, preparerCode, verifierCode } from '../../lib/supabase.mjs';
+import { avecCode, jetonBrut, jetonEquipe, mesDroits, ouvrirSession } from '../../lib/session.mjs';
 import { estUuid, texte } from '../../lib/outils.mjs';
-import { codeValide } from '../../lib/equipe.mjs';
+import { accueil, codeValide } from '../../lib/equipe.mjs';
 
 export async function seConnecter(_avant, f) {
   let s;
@@ -12,7 +12,7 @@ export async function seConnecter(_avant, f) {
   catch { return 'E-mail ou mot de passe incorrect.'; }
   const code = !!codeActif(s.user);
   await ouvrirSession(s, { nouvelle: true, code });
-  redirect(code ? '/equipe/code' : '/equipe/commandes');
+  redirect(code ? '/equipe/code' : accueil(await mesDroits(s.access_token)));
 }
 
 export async function seDeconnecter() {
@@ -44,7 +44,7 @@ export async function entrerCode(_avant, f) {
   if (!actif) redirect('/equipe/securite');
   const erreur = await valider(jeton, actif.id, f.get('code'));
   if (erreur) return erreur;
-  redirect('/equipe/commandes');
+  redirect(accueil(await mesDroits(await jetonBrut())));
 }
 
 // Première activation : crée la clé, que l'application de codes enregistre.
@@ -90,4 +90,19 @@ export async function decider(_avant, f) {
     return MESSAGES[e.message] || 'Décision non enregistrée. Réessayez.';
   }
   redirect('/equipe');
+}
+
+export async function nouveauMotDePasse(_avant, f) {
+  const jeton = await jetonEquipe();
+  const nouveau = String(f.get('nouveau') || '');
+  if (nouveau.length < 10 || nouveau.length > 72) return { erreur: 'Choisissez au moins 10 caractères.' };
+  try {
+    const s = await connexion((await moi(jeton)).email, String(f.get('actuel') || ''));
+    await fermerSession(s.access_token).catch(() => {});
+  } catch { return { erreur: 'Mot de passe actuel incorrect.' }; }
+  try { await changerMotDePasse(jeton, nouveau); } catch (e) {
+    console.error('mot de passe', e.message);
+    return { erreur: 'Mot de passe refusé. Choisissez-en un autre, plus difficile à deviner.' };
+  }
+  return { ok: 'Mot de passe changé.' };
 }
