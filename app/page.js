@@ -5,7 +5,7 @@ import Filtres from '../components/Filtres';
 import Photo, { photos } from '../components/Photo';
 import { fcfa, prix } from '../lib/outils.mjs';
 import { produits } from '../lib/supabase.mjs';
-import { SITE, CATEGORIE_IMPRIMANTES, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS } from '../lib/config.mjs';
+import { SITE, CATEGORIE_IMPRIMANTES, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS, MAPS } from '../lib/config.mjs';
 import { ordi, tablette } from '../lib/pages.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -15,7 +15,7 @@ const BOUTIQUE = {
   '@context': 'https://schema.org', '@type': 'ComputerStore', '@id': SITE + '/#boutique', name: 'Univers Nibrace', url: SITE,
   logo: SITE + '/logo.png', image: SITE + '/partage.jpg', telephone: '+' + WHATSAPP,
   address: { '@type': 'PostalAddress', streetAddress: 'Médina, rue 37 angle Blaise Diagne', addressLocality: 'Dakar', addressCountry: 'SN' },
-  currenciesAccepted: 'XOF', paymentAccepted: PAIEMENTS, sameAs: RESEAUX.map(([, u]) => u),
+  hasMap: MAPS, currenciesAccepted: 'XOF', paymentAccepted: PAIEMENTS, sameAs: RESEAUX.map(([, u]) => u),
 };
 
 // Engagements affichés sous le titre : titre, texte, icône, couleur.
@@ -23,7 +23,7 @@ const ATOUTS = [
   ['Garantie 6 mois', 'Sur tous nos ordinateurs', <><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6z" /><path d="M9 12l2 2 4-4" /></>, 'bleu'],
   ['−10 % étudiant', 'Carte vérifiée, hors téléphones', <><path d="M2 9l10-5 10 5-10 5z" /><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5" /></>, 'corail'],
   ['Paiement facile', 'Livraison, Wave, Orange Money, espèces', <><rect x="3" y="6" width="18" height="13" rx="3" /><path d="M3 10h18M7 15h3" /></>, 'vert'],
-  ['Boutique à la Médina', 'Rue 37 angle Blaise Diagne', <><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></>, 'nuit'],
+  ['Boutique à la Médina', 'Rue 37 angle Blaise Diagne · Itinéraire', <><path d="M12 21s-7-6.3-7-12a7 7 0 0 1 14 0c0 5.7-7 12-7 12z" /><circle cx="12" cy="9" r="2.5" /></>, 'nuit'],
 ];
 
 export default async function Accueil() {
@@ -50,7 +50,8 @@ export default async function Accueil() {
     </div></section>
     <section className="atouts" aria-label="Nos engagements"><ul>
       {ATOUTS.map(([titre, texte, icone, couleur]) => <li key={titre} className={couleur}>
-        <svg viewBox="0 0 24 24" aria-hidden="true">{icone}</svg><div><strong>{titre}</strong><span>{texte}</span></div>
+        {(() => { const c = <><svg viewBox="0 0 24 24" aria-hidden="true">{icone}</svg><div><strong>{titre}</strong><span>{texte}</span></div></>;
+          return couleur === 'nuit' ? <a className="atout-lien" href={MAPS} target="_blank" rel="noreferrer">{c}</a> : c; })()}
       </li>)}
     </ul></section>
     <section id="ordinateurs" className="page">
