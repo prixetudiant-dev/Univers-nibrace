@@ -14,7 +14,7 @@ const MODELE = { 'acer-travelmate-spin-4go': 'acer-travelmate-spin', 'acer-trave
   'chargeur-hp-classique-65w': 'chargeurs-hp-classique', 'chargeur-hp-classique-120w': 'chargeurs-hp-classique', 'chargeur-hp-classique-150w': 'chargeurs-hp-classique', 'chargeur-hp-classique-200w': 'chargeurs-hp-classique',
   'chargeur-hp-usb-c-65w': 'chargeurs-hp-usb-c', 'chargeur-hp-usb-c-90w': 'chargeurs-hp-usb-c',
   'chargeur-lenovo-classique-90w': 'chargeurs-lenovo-classique', 'chargeur-lenovo-classique-170w': 'chargeurs-lenovo-classique', 'chargeur-lenovo-classique-230w': 'chargeurs-lenovo-classique',
-  'chargeur-lenovo-usb-c-65w': 'chargeurs-lenovo-usb-c', 'chargeur-lenovo-usb-c-100w': 'chargeurs-lenovo-usb-c' };
+  'chargeur-lenovo-usb-c-65w': 'chargeurs-lenovo-usb-c', 'chargeur-lenovo-usb-c-100w': 'chargeurs-lenovo-usb-c', 'ipad-pro-m2-11-256go': 'ipad-pro-11-m2', 'ipad-pro-2025-m5-11-cellular-256go': 'ipad-pro-11-m5-cellular', 'ipad-pro-a12z-12-9-128go': 'ipad-pro-12-9-a12z', 'ipad-pro-m1-12-9-1to': 'ipad-pro-12-9-m1-1to', 'ipad-pro-m1-12-9-256go': 'ipad-pro-12-9-m1-256go', 'ipad-pro-2024-m4-13-cellular-256go': 'ipad-pro-13-m4-cellular', 'ipad-pro-2024-m4-13-wifi-256go': 'ipad-pro-13-m4-wifi' };
 
 export function photos(p) {
   const base = [...(p.product_images || [])].sort((a, b) => a.sort_order - b.sort_order);
