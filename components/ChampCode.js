@@ -13,7 +13,7 @@ export default function ChampCode({ envoi, erreur, label = 'Code', autoFocus = f
     if (c.length === 6) setTimeout(() => champ.current?.form?.requestSubmit(), 0);
   };
   // Code refusé : on vide le champ pour saisir le suivant.
-  useEffect(() => { if (erreur) { setV(''); champ.current?.focus(); } }, [erreur]);
+  useEffect(() => { if (!envoi && erreur) { setV(''); champ.current?.focus(); } }, [envoi, erreur]);
   async function coller() {
     try { changer(await navigator.clipboard.readText()); } catch { champ.current?.focus(); }
   }
