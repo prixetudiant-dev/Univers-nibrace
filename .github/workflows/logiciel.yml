@@ -1,0 +1,28 @@
+name: Logiciel UN Gestion
+on:
+  push:
+    paths: ['logiciel/**', '.github/workflows/logiciel.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: logiciel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm install
+      - run: npm test
+      - run: npm run build
+      - name: Les pages répondent
+        run: |
+          npx next start -p 3000 & sleep 6
+          for p in / /connexion /inscription /manifest.webmanifest /icone-192.png; do
+            echo "$p $(curl -s -o /dev/null -w '%{http_code}' localhost:3000$p)"; curl -sf -o /dev/null localhost:3000$p
+          done
+          for p in /b /b/stock /b/vendre /b/documents /b/dettes /b/abonnement /creer-boutique; do curl -s -o /dev/null -w '%{redirect_url}\n' localhost:3000$p | grep connexion; done
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -d 'data=x' localhost:3000/api/abonnement/paydunya)" = 503
+          curl -s localhost:3000/ | grep -o '15 000 F' | head -1
