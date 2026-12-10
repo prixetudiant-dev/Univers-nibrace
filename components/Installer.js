@@ -19,7 +19,12 @@ export default function Installer() {
     <img src="/gestion-192.png" alt="" width="56" height="56" />
     <div><p style={{ margin: '0 0 6px', fontWeight: 700 }}>Installer l’application UN Gestion</p>
       {mode === 'iphone'
-        ? <p className="note" style={{ margin: 0 }}>Dans Safari, touchez <b>Partager</b> puis <b>Sur l’écran d’accueil</b>.</p>
+        ? <ol className="note" style={{ margin: 0, paddingLeft: 18 }}>
+            <li>Dans Safari, touchez <b>⋯</b> (à côté de l’adresse) ou l’icône <b>Partager</b>.</li>
+            <li>Touchez <b>Partager</b>, puis faites défiler et touchez <b>Sur l’écran d’accueil</b> (parfois dans « Plus »).</li>
+            <li>Laissez <b>Ouvrir comme app web</b> activé, puis touchez <b>Ajouter</b>.</li>
+            <li>Ouvrez UN Gestion depuis l’écran d’accueil et connectez-vous une fois.</li>
+          </ol>
         : <button className="btn" onClick={async () => { invite?.prompt(); await invite?.userChoice; setMode(null); }}>Installer</button>}
       <button type="button" className="note" onClick={cacher} style={{ display: 'block', marginTop: 8, background: 'none', border: 0, padding: 0, cursor: 'pointer', textDecoration: 'underline' }}>Ne plus afficher</button>
     </div>
