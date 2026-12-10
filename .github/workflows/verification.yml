@@ -26,3 +26,6 @@ jobs:
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{}' localhost:3000/api/commande)" = 400
           curl -s -o /dev/null -w '%{redirect_url}\n' localhost:3000/equipe | grep connexion
           for p in tableau comptes reglages commandes produits produits/nouveau assistance techniciens visiteurs securite; do curl -s -o /dev/null -w '%{redirect_url}\n' localhost:3000/equipe/$p | grep connexion; done
+          curl -s localhost:3000/api/paiement | grep '"disponible":false'
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -d 'data=x' localhost:3000/api/paiement/paydunya)" = 503
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"suivi":"x"}' localhost:3000/api/paiement)" = 400

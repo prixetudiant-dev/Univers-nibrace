@@ -10,6 +10,7 @@ import { annuler, avancer, confirmer, sansRemise } from '../actions';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Commande', robots: { index: false } };
 const REMISES = { non_demandee: 'Non demandée', demandee: 'À vérifier', validee: 'Accordée', refusee: 'Refusée' };
+const PAIEMENT = { initie: 'Commencé', en_attente: 'En attente', reussi: 'Reçu (PayDunya)', echoue: 'Échoué', annule: 'Abandonné', expire: 'Expiré', rembourse: 'Remboursé' };
 const SUITE = { payee: ['en_preparation', 'Commencer la préparation'], en_preparation: ['expediee', 'Partie en livraison'], expediee: ['livree', 'Marquer comme livrée'] };
 
 export default async function Page({ params }) {
@@ -31,6 +32,7 @@ export default async function Page({ params }) {
       <div><dt>Client</dt><dd>{c.shipping_name}</dd></div>
       <div><dt>Téléphone</dt><dd>{c.shipping_phone}</dd></div>
       <div><dt>Adresse</dt><dd>{c.shipping_address}</dd></div>
+      {c.payment_provider === 'paydunya' && <div><dt>Paiement en ligne</dt><dd>{PAIEMENT[c.payment_status] || 'Commencé'}</dd></div>}
       <div><dt>Remise étudiante</dt><dd>{REMISES[c.student_discount_status]}</dd></div>
       {c.order_items.map((i) => <div key={i.id}><dt>{i.quantity} × {i.product_name}</dt><dd>{fcfa(i.line_total_fcfa)}</dd></div>)}
       {c.discount_fcfa > 0 && <div><dt>Remise</dt><dd>−{fcfa(c.discount_fcfa)}</dd></div>}

@@ -1,5 +1,7 @@
 import { rpcServeur } from '../../../lib/supabase.mjs';
 import { telephone, texte, panierValide } from '../../../lib/outils.mjs';
+import { ouvrirPaiement, retourWhatsApp } from '../../../lib/paiement.mjs';
+import { paiementEnLigne } from '../../../lib/paydunya.mjs';
 
 const refus = (erreur, status = 400) => Response.json({ erreur }, { status });
 
@@ -11,13 +13,23 @@ export async function POST(req) {
   if (!tel) return refus('Numéro de téléphone sénégalais invalide (exemple : 77 123 45 67).');
   if (adresse.length < 3) return refus('Indiquez votre adresse de livraison.');
   if (!items) return refus('Panier invalide.');
+  const enLigne = b.paiement === 'en_ligne' && paiementEnLigne();
   try {
     // Prix, stock et remise sont recalculés par la base : rien ne vient du navigateur.
     const r = await rpcServeur('create_order', {
-      p_full_name: nom, p_phone: tel, p_address: adresse, p_channel: 'whatsapp', p_items: items, p_student: b.etudiant === true,
+      p_full_name: nom, p_phone: tel, p_address: adresse, p_channel: enLigne ? 'paiement_en_ligne' : 'whatsapp', p_items: items, p_student: b.etudiant === true,
     });
     const o = Array.isArray(r) ? r[0] : r;
-    return Response.json({ numero: o.order_number, total: o.total_fcfa, remise: o.student_discount_status });
+    const rep = { numero: o.order_number, total: o.total_fcfa, remise: o.student_discount_status, suivi: o.tracking_token };
+    // Remise étudiante à vérifier : la commande suit le chemin WhatsApp (paiement après vérification).
+    if (!enLigne || o.status !== 'en_attente_paiement') return Response.json(rep);
+    try {
+      return Response.json({ ...rep, paiement: await ouvrirPaiement(o.tracking_token) });
+    } catch (e) {
+      console.error('paiement', e.message);
+      await retourWhatsApp(o.id).catch(() => {});
+      return Response.json({ ...rep, horsLigne: true });
+    }
   } catch (e) {
     if (e.message.startsWith('STOCK_INSUFFISANT')) return refus('Stock insuffisant pour un article de votre panier.', 409);
     if (e.message === 'TROP_DE_COMMANDES') return refus('Vous avez déjà des commandes en cours. Écrivez-nous sur WhatsApp pour les confirmer.', 429);

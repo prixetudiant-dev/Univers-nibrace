@@ -13,6 +13,7 @@ export default function Page() {
         <li><strong>Commandes :</strong> votre nom, votre numéro de téléphone et votre adresse de livraison, pour préparer et livrer votre commande.</li>
         <li><strong>Carte d’étudiant :</strong> votre nom, votre école, votre téléphone et la photo de votre carte, uniquement pour vérifier votre droit au prix étudiant. Seule l’équipe chargée de la vérification voit la photo.</li>
         <li><strong>Assistance à distance :</strong> votre téléphone, la description de votre problème et l’identifiant de connexion que vous nous donnez, pour vous dépanner. Le technicien n’accède à votre ordinateur qu’avec votre accord.</li>
+        <li><strong>Paiement en ligne :</strong> il se fait sur la page sécurisée de PayDunya. Nous recevons seulement le résultat (payé ou non) et le montant, jamais vos codes Wave, Orange Money ou de carte bancaire.</li>
       </ul>
     </section>
 
