@@ -20,6 +20,7 @@ export async function POST(req) {
     return Response.json({ numero: o.order_number, total: o.total_fcfa, remise: o.student_discount_status });
   } catch (e) {
     if (e.message.startsWith('STOCK_INSUFFISANT')) return refus('Stock insuffisant pour un article de votre panier.', 409);
+    if (e.message === 'TROP_DE_COMMANDES') return refus('Vous avez déjà des commandes en cours. Écrivez-nous sur WhatsApp pour les confirmer.', 429);
     if (e.message === 'PRODUIT_INDISPONIBLE') return refus('Un article de votre panier n’est plus disponible. Retirez-le.', 409);
     console.error('commande', e.message);
     return refus('Commande impossible pour le moment. Écrivez-nous sur WhatsApp.', 500);
