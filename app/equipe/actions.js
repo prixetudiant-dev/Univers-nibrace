@@ -23,7 +23,7 @@ export async function seDeconnecter() {
   redirect('/equipe/connexion');
 }
 
-const CODE_FAUX = 'Code incorrect ou expiré. Essayez le code suivant.';
+const CODE_FAUX = 'Code refusé : il a sans doute changé entre-temps. Copiez le nouveau code et collez-le tout de suite.';
 
 async function valider(jeton, facteur, saisi) {
   const code = codeValide(saisi);

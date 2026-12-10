@@ -1,6 +1,7 @@
 'use client';
 import { useActionState } from 'react';
 import { activerCode, confirmerCode } from '../app/equipe/actions';
+import ChampCode from './ChampCode';
 
 export default function ActiverCode() {
   const [cle, demarrer, attente] = useActionState(activerCode, null);
@@ -18,7 +19,7 @@ export default function ActiverCode() {
       <li><strong>Saisissez le code affiché</strong></li>
     </ol>
     <form action={confirmer} className="formulaire"><input type="hidden" name="id" value={cle.id} />
-      <label>Code à 6 chiffres<input name="code" inputMode="numeric" autoComplete="one-time-code" maxLength={7} required /></label>
+      <ChampCode envoi={envoi} erreur={erreur} label="Code à 6 chiffres" />
       {erreur && <p className="erreur" role="alert">{erreur}</p>}
       <button className="btn" disabled={envoi}>{envoi ? 'Vérification…' : 'Confirmer'}</button></form>
   </>;
