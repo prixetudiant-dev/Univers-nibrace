@@ -5,9 +5,11 @@ import { PanierProvider, LienPanier } from '../components/Panier';
 import Onglets from '../components/Onglets';
 import Visite from '../components/Visite';
 import Retour from '../components/Retour';
-import { SITE, RESEAUX, WHATSAPP_AFFICHE, MAPS, HORAIRES } from '../lib/config.mjs';
+import { SITE, RESEAUX, WHATSAPP_AFFICHE, MAPS } from '../lib/config.mjs';
 import { lienWhatsApp } from '../lib/outils.mjs';
 import { PAGES } from '../lib/pages.mjs';
+import { reglagesPublics } from '../lib/supabase.mjs';
+import { adresse, annonce, horaires } from '../lib/reglages.mjs';
 
 const LOGOS = { Facebook: siFacebook, Instagram: siInstagram, TikTok: siTiktok };
 
@@ -21,9 +23,12 @@ export const metadata = {
   description: "Ordinateurs portables garantis 6 mois, iPhone et accessoires à la Médina, Dakar. Paiement à la livraison, Wave ou Orange Money.",
 };
 
-export default function Layout({ children }) {
+export default async function Layout({ children }) {
+  const r = await reglagesPublics();
+  const message = annonce(r.annonce), h = horaires(r.boutique);
   return <html lang="fr"><body><PanierProvider>
     <header className="tete"><Link href="/" className="marque"><img src="/logo.png" alt="" width="38" height="36" />UNIVERS NIBRACE</Link><div className="tete-droite"><Link href="/recherche" className="lien-recherche" aria-label="Rechercher un produit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg><span>Rechercher</span></Link><LienPanier /></div></header>
+    {message && <p className="annonce" role="status">{message}</p>}
     <Onglets />
     <Visite />
     <Retour />
@@ -35,7 +40,7 @@ export default function Layout({ children }) {
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
       </a>)}</nav>
       <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link><Link href="/proforma">Facture pro-forma</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
-      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {HORAIRES.charAt(0).toLowerCase() + HORAIRES.slice(1)}</p>
+      <p>Univers Nibrace, {adresse(r.boutique)} · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {h.charAt(0).toLowerCase() + h.slice(1)}</p>
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link></nav>
       <Link href="/equipe">Espace équipe</Link>

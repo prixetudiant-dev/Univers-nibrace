@@ -1,0 +1,6 @@
+-- Application UN Gestion : tableau de bord, comptes de l'équipe, bandeau et horaires.
+-- Appliquée sur le projet (migrations gestion_equipe_reglages, tableau_de_bord, tableau_de_bord_correction).
+-- team_dashboard() : chiffres par droit (ventes, à faire, stock, visiteurs), heure de Dakar.
+-- team_list() / team_set_member() : droit « parametres » + code de sécurité (aal2) ; jamais son propre compte,
+--   jamais super_admin ; admin seulement par un super_admin ; chaque changement va dans audit_logs.
+-- site_settings : clé publique « annonce » {actif, texte} et « horaires » ajouté à « boutique ».
