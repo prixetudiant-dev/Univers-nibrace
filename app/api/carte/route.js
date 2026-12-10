@@ -24,6 +24,7 @@ export async function POST(req) {
   } catch (e) {
     console.error('carte', e.message);
     if (depose) await supprimerCarte(chemin).catch(() => {});
+    if (e.message === 'TROP_D_ENVOIS') return refus('Carte déjà reçue il y a quelques minutes. Patientez un peu ou écrivez-nous sur WhatsApp.', 429);
     return refus('Envoi impossible pour le moment. Réessayez ou écrivez-nous sur WhatsApp.', 500);
   }
 }
