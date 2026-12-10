@@ -159,3 +159,10 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 .pub-image{display:block;width:100%;aspect-ratio:1;object-fit:cover;background:var(--clair)}
 .pub-carte footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;background:var(--fond);font-size:15px;line-height:1.3}
 .pub-carte .boutons{padding:12px 14px}.pub-carte .boutons .btn{flex:1}
+
+.annonce{margin:0;padding:10px 16px;background:var(--corail);color:#fff;text-align:center;font-weight:600;font-size:15px}
+.chiffres{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:20px}
+.chiffre{display:block;background:var(--clair);border-radius:14px;padding:14px 16px;color:var(--nuit)!important;background-image:none!important;animation:none!important}
+.chiffre b{display:block;font-size:28px;line-height:1.15}.chiffre span{font-size:14px;color:var(--gris)}
+.chiffre.alerte{background:#fff1ec;outline:2px solid var(--corail)}
+.installer{display:flex;gap:14px;align-items:center}.installer img{border-radius:14px;flex:none}
