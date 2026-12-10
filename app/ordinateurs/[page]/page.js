@@ -28,6 +28,12 @@ export default async function Page({ params }) {
     <p>{c.intro}</p>
     {liste.length ? <div className="grille">{liste.map((p) => <div key={p.id}><Fiche p={p} /></div>)}</div>
       : <p><a href={lienWhatsApp(`Bonjour Univers Nibrace, je cherche : ${c.lien}.`)}>Demandez-nous sur WhatsApp les modèles disponibles.</a></p>}
+    {c.accessoires && <section className="section">
+      <h2>Accessoires disponibles en boutique</h2>
+      <img src={c.accessoires.image} alt="Accessoires iPad : Magic Keyboard, Apple Pencil, stylet Goui et étuis" width="1080" height="1350" style={{ width: '100%', maxWidth: 560, height: 'auto', borderRadius: 16, display: 'block' }} />
+      <p>{c.accessoires.texte}</p>
+      <a className="btn" href={lienWhatsApp('Bonjour Univers Nibrace, je cherche un accessoire pour mon iPad (modèle : ). Quel est le prix ?')}>Demander le prix sur WhatsApp</a>
+    </section>}
     <section className="section">
       <h2>Bien choisir</h2>
       <ul>{c.conseils.map((t) => <li key={t}>{t}</li>)}</ul>
