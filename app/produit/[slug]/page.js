@@ -21,15 +21,22 @@ const ETATS = { neuf: 'Neuf', reconditionne: 'Reconditionné', occasion: 'Venant
 export default async function Page({ params }) {
   const p = await produit((await params).slug);
   if (!p) notFound();
-  const specs = [
+  const base = [
     ['Processeur', [p.processor, p.cpu_generation].filter(Boolean).join(', ')],
     ['Mémoire RAM', p.ram_gb && `${p.ram_gb} Go`],
-    ['Stockage', p.storage_gb && `${p.storage_type || ''} ${p.storage_gb} Go`],
+    ['Stockage', p.storage_gb && `${p.storage_type || ''} ${p.storage_gb} Go`.trim()],
     ['Taille d’écran', p.screen_inches && `${String(Number(p.screen_inches)).replace('.', ',')} pouces`],
     ['État', ETATS[p.condition]],
     ['Garantie', p.warranty_months && `${p.warranty_months} mois`],
-    ...(p.product_attributes || []).filter((a) => a.key !== 'Provenance').map((a) => [a.key === 'Mémoire' ? 'Type de mémoire' : a.key, a.value]),
   ].filter(([, v]) => v);
+  // Un attribut qui porte le même nom qu'une ligne déjà affichée (ex. « Stockage : extensible à 512 Go ») la complète au lieu d'être répété.
+  const specs = [...base];
+  for (const a of (p.product_attributes || []).filter((x) => x.key !== 'Provenance' && x.value)) {
+    const cle = a.key === 'Mémoire' ? 'Type de mémoire' : a.key;
+    const deja = specs.find(([k]) => k === cle);
+    if (deja) deja[1] = `${deja[1]} (${a.value.charAt(0).toLowerCase() + a.value.slice(1)})`;
+    else specs.push([cle, a.value]);
+  }
   const fiche = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || undefined,
     brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined, image: photos(p).map((i) => new URL(i.src, SITE).href),

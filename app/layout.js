@@ -41,8 +41,7 @@ export default async function Layout({ children }) {
       </a>)}</nav>
       <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link><Link href="/proforma">Facture pro-forma</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
       <p>Univers Nibrace, {adresse(r.boutique)} · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {h.charAt(0).toLowerCase() + h.slice(1)}</p>
-      <nav aria-label="Informations"><Link href="/conditions">Conditions de vente et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
-      <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link></nav>
+      <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
       <Link href="/equipe">Espace équipe</Link>
     </div></footer>
   </PanierProvider></body></html>;
