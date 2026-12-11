@@ -1,6 +1,6 @@
 import Link from 'next/link';
-import { PAIEMENTS, HORAIRES, WHATSAPP_AFFICHE, MAPS } from '../../lib/config.mjs';
-import { lienWhatsApp } from '../../lib/outils.mjs';
+import { PAIEMENTS, HORAIRES, WHATSAPP_AFFICHE, MAPS, LIVRAISON_DAKAR } from '../../lib/config.mjs';
+import { fcfa, lienWhatsApp } from '../../lib/outils.mjs';
 
 export const metadata = {
   title: 'Conditions de vente, garantie et retours',
@@ -30,7 +30,7 @@ export default function Conditions() {
     <p>La remise de 10 % est accordée après vérification de votre carte d’étudiant. Elle ne s’applique pas aux téléphones. <Link href="/etudiant">En savoir plus.</Link></p>
 
     <h2>Commande et livraison</h2>
-    <p>Les commandes passées sur le site sont confirmées sur WhatsApp. Vos articles sont réservés 48 heures. Nous livrons à Dakar. Les frais de livraison dépendent de votre quartier : nous vous les indiquons sur WhatsApp avant de confirmer la commande.</p>
+    <p>Les commandes passées sur le site sont confirmées sur WhatsApp. Vos articles sont réservés 48 heures. Livraison : {fcfa(LIVRAISON_DAKAR)} à Dakar. Hors de Dakar, le prix de la livraison se discute sur WhatsApp avant de confirmer la commande. Vous pouvez aussi retirer votre commande à la boutique.</p>
 
     <h2>Boutique</h2>
     <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne, Dakar (<a href={MAPS} target="_blank" rel="noreferrer">voir sur Google Maps</a>). {HORAIRES}.</p>
