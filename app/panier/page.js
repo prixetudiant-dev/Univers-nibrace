@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import FormCarte from '../../components/FormCarte';
 import { usePanier } from '../../components/Panier';
 import { fcfa, lienWhatsApp } from '../../lib/outils.mjs';
-import { PAIEMENTS, REMISE } from '../../lib/config.mjs';
+import { PAIEMENTS, REMISE, LIVRAISON_DAKAR } from '../../lib/config.mjs';
 
 export default function Page() {
   const { lignes, pret, fixer, vider } = usePanier();
@@ -50,6 +50,7 @@ export default function Page() {
   if (etat.fini) return <div className="page etroite">
     <h1>Commande {etat.fini.numero} enregistrée</h1>
     <p>Total hors livraison : <strong>{fcfa(etat.fini.total)}</strong>. Vos articles sont réservés 48 heures.</p>
+    <p className="note">Livraison : {fcfa(LIVRAISON_DAKAR)} à Dakar ; hors de Dakar, prix à discuter sur WhatsApp.</p>
     {etat.fini.remise === 'demandee' && <>
       <h2>Votre carte d’étudiant</h2>
       <p>Ajoutez-la pour demander vos −10 % (hors téléphones).</p>
@@ -75,7 +76,7 @@ export default function Page() {
     <p className="total"><span>Total hors livraison</span><strong>{fcfa(total)}</strong></p>
     {etudiant && remise > 0 && <p className="total etu-total"><span>Prix étudiant estimé (−{REMISE} %)</span><strong>{fcfa(total - remise)}</strong></p>}
     {etudiant && remise > 0 && <p className="note">Remise accordée après vérification de votre carte d’étudiant{lignes.some((l) => l.sansRemise) && ', hors téléphones'}.</p>}
-    <p className="note">Livraison : les frais dépendent de votre quartier et vous sont confirmés sur WhatsApp avant paiement. Vous pouvez aussi récupérer votre commande à la boutique de la Médina.</p>
+    <p className="note"><strong>Livraison :</strong> {fcfa(LIVRAISON_DAKAR)} à Dakar ; hors de Dakar, le prix se discute sur WhatsApp. Retrait possible à la boutique de la Médina.</p>
     <form onSubmit={commander} className="formulaire">
       <label>Nom complet<input name="nom" required maxLength={100} autoComplete="name" /></label>
       <label>Téléphone<input name="telephone" type="tel" required placeholder="77 123 45 67" autoComplete="tel" /></label>
