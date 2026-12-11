@@ -30,7 +30,7 @@ footer h2{color:#fff}footer nav{display:flex;flex-wrap:wrap;gap:10px;margin:14px
 dl{margin:0}dl div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid #DDE3ED}dt{color:var(--gris)}dd{margin:0;text-align:right;font-weight:600}
 .note,small{color:var(--gris);font-size:14px;font-weight:400}.erreur{color:var(--rouge);font-weight:600;margin:0}
 .ligne{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:1px solid #E3E8F0;border-radius:12px;padding:14px;margin-bottom:10px;color:var(--nuit);text-decoration:none}
-.qte{display:flex;align-items:center;gap:6px}.qte button{width:44px;height:44px;border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--nuit);font-size:20px}.qte button:disabled{opacity:.4}
+.qte{display:flex;align-items:center;gap:6px}.qte button{width:44px;height:44px;border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--nuit);font-size:20px}.qte button:disabled{opacity:.4}.qte .supprimer{margin-left:4px;border-color:transparent;color:var(--rouge);display:grid;place-items:center}.etu-total{color:var(--bleu);margin-top:-6px}
 .total{display:flex;justify-content:space-between;font-size:18px}.formulaire{display:flex;flex-direction:column;gap:14px}.formulaire label{display:flex;flex-direction:column;gap:6px;font-weight:600}
 .formulaire input:not([type=checkbox]):not([type=radio]),textarea{width:100%;min-height:48px;padding:11px 12px;border:1px solid var(--trait);border-radius:10px;background:#fff;color:var(--nuit);font:16px Inter,sans-serif}
 .formulaire .case{flex-direction:row;align-items:center;gap:12px;min-height:44px;font-weight:400}.case input{width:22px;height:22px;flex:none;accent-color:var(--bleu)}

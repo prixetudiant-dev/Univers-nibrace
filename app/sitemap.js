@@ -7,5 +7,5 @@ export const dynamic = 'force-dynamic';
 export default async function sitemap() {
   const liste = await produits().catch(() => []);
   const pages = Object.keys(PAGES).filter((n) => produitsDe(PAGES[n], liste).length).map((n) => '/ordinateurs/' + n);
-  return ['', '/conseil', '/assistance', '/proforma', '/etudiant', '/conditions', '/conditions', '/confidentialite', ...pages, ...liste.map((p) => '/produit/' + p.slug)].map((c) => ({ url: SITE + c }));
+  return ['', '/conseil', '/assistance', '/proforma', '/etudiant', '/conditions', '/confidentialite', ...pages, ...liste.map((p) => '/produit/' + p.slug)].map((c) => ({ url: SITE + c }));
 }

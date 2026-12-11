@@ -1,15 +1,20 @@
 'use client';
 import Link from 'next/link';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import FormCarte from '../../components/FormCarte';
 import { usePanier } from '../../components/Panier';
 import { fcfa, lienWhatsApp } from '../../lib/outils.mjs';
-import { PAIEMENTS } from '../../lib/config.mjs';
+import { PAIEMENTS, REMISE } from '../../lib/config.mjs';
 
 export default function Page() {
   const { lignes, pret, fixer, vider } = usePanier();
   const [etat, setEtat] = useState({});
+  const [etudiant, setEtudiant] = useState(false);
   const total = lignes.reduce((s, l) => s + l.prix * l.quantite, 0);
+  // Estimation seulement : la base recalcule la remise et l'équipe la valide après vérification de la carte.
+  const remise = lignes.filter((l) => !l.sansRemise).reduce((s, l) => s + Math.floor((l.prix * REMISE) / 100) * l.quantite, 0);
+  // Après la commande, on remonte en haut pour que le client voie la confirmation.
+  useEffect(() => { if (etat.fini) window.scrollTo(0, 0); }, [etat.fini]);
 
   async function commander(e) {
     e.preventDefault();
@@ -33,6 +38,7 @@ export default function Page() {
       if (!r.ok) throw new Error(d.erreur);
       const message = `Bonjour Univers Nibrace, je confirme ma commande ${d.numero} :\n`
         + lignes.map((l) => `- ${l.quantite} x ${l.nom}`).join('\n') + `\nTotal hors livraison : ${fcfa(d.total)}`
+        + `\nNom : ${f.get('nom')}\nTéléphone : ${f.get('telephone')}\nAdresse : ${f.get('adresse')}`
         + (d.remise === 'demandee' ? '\nJe demande la remise étudiante.' : '');
       vider();
       setEtat({ fini: d, lien: lienWhatsApp(message), client: { nom: f.get('nom'), telephone: f.get('telephone') } });
@@ -63,15 +69,19 @@ export default function Page() {
         <button aria-label={`Retirer un ${l.nom}`} onClick={() => fixer(l.id, l.quantite - 1)}>−</button>
         <span>{l.quantite}</span>
         <button aria-label={`Ajouter un ${l.nom}`} disabled={l.quantite >= l.max} onClick={() => fixer(l.id, l.quantite + 1)}>+</button>
+        <button className="supprimer" aria-label={`Supprimer ${l.nom} du panier`} title="Supprimer" onClick={() => fixer(l.id, 0)}><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6" /></svg></button>
       </div>
     </div>)}
     <p className="total"><span>Total hors livraison</span><strong>{fcfa(total)}</strong></p>
+    {etudiant && remise > 0 && <p className="total etu-total"><span>Prix étudiant estimé (−{REMISE} %)</span><strong>{fcfa(total - remise)}</strong></p>}
+    {etudiant && remise > 0 && <p className="note">Remise accordée après vérification de votre carte d’étudiant{lignes.some((l) => l.sansRemise) && ', hors téléphones'}.</p>}
+    <p className="note">Livraison : les frais dépendent de votre quartier et vous sont confirmés sur WhatsApp avant paiement. Vous pouvez aussi récupérer votre commande à la boutique de la Médina.</p>
     <form onSubmit={commander} className="formulaire">
       <label>Nom complet<input name="nom" required maxLength={100} autoComplete="name" /></label>
       <label>Téléphone<input name="telephone" type="tel" required placeholder="77 123 45 67" autoComplete="tel" /></label>
       <label>Adresse de livraison<textarea name="adresse" required rows={2} maxLength={300} autoComplete="street-address" /></label>
       {lignes.every((l) => l.sansRemise) ? <p className="note">Pas de remise étudiante sur les téléphones.</p>
-        : <label className="case"><input type="checkbox" name="etudiant" />Je suis étudiant(e) : je demande −10 %{lignes.some((l) => l.sansRemise) && ' (hors téléphones)'}</label>}
+        : <label className="case"><input type="checkbox" name="etudiant" checked={etudiant} onChange={(e) => setEtudiant(e.target.checked)} />Je suis étudiant(e) : je demande −10 %{lignes.some((l) => l.sansRemise) && ' (hors téléphones)'}</label>}
       <input className="piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p className="conseil paiement"><strong>Paiement :</strong> {PAIEMENTS}. Vous réglez après confirmation de votre commande sur WhatsApp.</p>
       {etat.erreur && <p className="erreur" role="alert">{etat.erreur}</p>}
