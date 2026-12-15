@@ -5,7 +5,7 @@ import { PanierProvider, LienPanier } from '../components/Panier';
 import Onglets from '../components/Onglets';
 import Visite from '../components/Visite';
 import Retour from '../components/Retour';
-import { SITE, RESEAUX, WHATSAPP_AFFICHE, MAPS } from '../lib/config.mjs';
+import { SITE, RESEAUX, WHATSAPP_AFFICHE, TELEPHONE, MAPS } from '../lib/config.mjs';
 import { lienWhatsApp } from '../lib/outils.mjs';
 import { PAGES } from '../lib/pages.mjs';
 import { reglagesPublics } from '../lib/supabase.mjs';
@@ -35,7 +35,7 @@ export default async function Layout({ children }) {
     <main>{children}</main>
     <footer><div>
       <h2>Une question ?</h2>
-      <a className="btn" href={lienWhatsApp('Bonjour Univers Nibrace, ')}>WhatsApp {WHATSAPP_AFFICHE}</a>
+      <a className="btn" href={lienWhatsApp('Bonjour Univers Nibrace, ')}>WhatsApp {WHATSAPP_AFFICHE}</a> <a className="btn blanc" href={'tel:' + TELEPHONE}>Appeler</a>
       <nav aria-label="Réseaux sociaux">{RESEAUX.map(([n, u]) => <a key={n} className="btn blanc reseau" href={u} target="_blank" rel="noreferrer">
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
       </a>)}</nav>
