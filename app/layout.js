@@ -8,6 +8,7 @@ import Retour from '../components/Retour';
 import { SITE, RESEAUX, WHATSAPP_AFFICHE, TELEPHONE, MAPS } from '../lib/config.mjs';
 import { lienWhatsApp } from '../lib/outils.mjs';
 import { PAGES } from '../lib/pages.mjs';
+import { NINEA, RC } from '../lib/proforma.mjs';
 import { reglagesPublics } from '../lib/supabase.mjs';
 import { adresse, annonce, horaires } from '../lib/reglages.mjs';
 
@@ -40,7 +41,7 @@ export default async function Layout({ children }) {
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
       </a>)}</nav>
       <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link><Link href="/proforma">Facture pro-forma</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
-      <p>Univers Nibrace, {adresse(r.boutique)} · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {h.charAt(0).toLowerCase() + h.slice(1)}</p>
+      <p>Univers Nibrace, {adresse(r.boutique)} · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {h.charAt(0).toLowerCase() + h.slice(1)}<br />RC : {RC} · NINEA : {NINEA}</p>
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
       <Link href="/equipe">Espace équipe</Link>
     </div></footer>
