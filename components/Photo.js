@@ -1,4 +1,5 @@
 import { SUPABASE_URL } from '../lib/config.mjs';
+import { pourClasse, optimisee } from '../lib/images.mjs';
 
 // Photos livrées avec le site (nombre par produit), en attendant celles de la base :
 // public/produits/slug.jpg, slug-2.jpg, slug-3.jpg…
@@ -33,7 +34,7 @@ const videosFiche = (p) => {
 
 export default function Photo({ p, className }) {
   const [une] = photos(p);
-  return une ? <img className={className} src={une.src} alt={une.alt} loading="lazy" />
+  return une ? <img className={className} {...pourClasse(une.src, className)} alt={une.alt} loading="lazy" decoding="async" />
     : <div className={className + ' sans-photo'}>Photo à venir</div>;
 }
 
@@ -41,7 +42,7 @@ export function Galerie({ p }) {
   const autres = photos(p).slice(1);
   return <div className="galerie">
     <Photo p={p} className="grande" />
-    {videosFiche(p).map((v) => <video key={v.src} className="grande video" src={v.src} poster={photos(p)[0]?.src} controls playsInline preload="none" aria-label={`Vidéo : ${p.name}`} />)}
-    {autres.map((i) => <img key={i.src} className="grande" src={i.src} alt={i.alt} loading="lazy" />)}
+    {videosFiche(p).map((v) => <video key={v.src} className="grande video" src={v.src} poster={photos(p)[0] && optimisee(photos(p)[0].src, 828)} controls playsInline preload="none" aria-label={`Vidéo : ${p.name}`} />)}
+    {autres.map((i) => <img key={i.src} className="grande" {...pourClasse(i.src, 'grande')} alt={i.alt} loading="lazy" decoding="async" />)}
   </div>;
 }
