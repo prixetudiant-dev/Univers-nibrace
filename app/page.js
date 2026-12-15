@@ -7,12 +7,13 @@ import { fcfa, prix } from '../lib/outils.mjs';
 import { produits } from '../lib/supabase.mjs';
 import { SITE, CATEGORIE_IMPRIMANTES, CATEGORIE_TELEPHONES, RESEAUX, WHATSAPP, PAIEMENTS, MAPS, GEO } from '../lib/config.mjs';
 import { ordi, tablette } from '../lib/pages.mjs';
+import { NINEA, RC } from '../lib/proforma.mjs';
 
 export const dynamic = 'force-dynamic';
 
 // Informations de la boutique lues par Google.
 const BOUTIQUE = {
-  '@context': 'https://schema.org', '@type': 'ComputerStore', '@id': SITE + '/#boutique', name: 'Univers Nibrace', url: SITE,
+  '@context': 'https://schema.org', '@type': 'ComputerStore', '@id': SITE + '/#boutique', name: 'Univers Nibrace', url: SITE, taxID: NINEA, identifier: { '@type': 'PropertyValue', propertyID: 'RC', value: RC },
   logo: SITE + '/logo.png', image: SITE + '/partage.jpg', telephone: '+' + WHATSAPP,
   address: { '@type': 'PostalAddress', streetAddress: 'Médina, rue 37 angle Blaise Diagne', addressLocality: 'Dakar', addressCountry: 'SN' },
   hasMap: MAPS, geo: { '@type': 'GeoCoordinates', ...GEO },
