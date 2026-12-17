@@ -63,15 +63,15 @@ export default async function Page() {
         <label className="case"><input type="checkbox" name="actif" defaultChecked={reglages.actif} />Rappels actifs (boutons visibles sur le site et envois)</label>
         <label>Rappel de panier après (heures)<input name="panier_heures" inputMode="numeric" defaultValue={reglages.panier_heures} required /></label>
         <h3>Emails (Brevo)</h3>
-        <label>Adresse d’envoi<input name="email_expediteur" type="email" defaultValue={reglages.email_expediteur} placeholder="contact@universnibrace.com" autoComplete="off" /></label>
-        <label>Clé Brevo {reglages.brevo_ok ? <small>(enregistrée ✓ — laissez vide pour la garder)</small> : <small>(à ajouter)</small>}<input name="brevo" type="password" autoComplete="off" placeholder="xkeysib-…" /></label>
+        <label>Adresse d’envoi<input name="envoi_depuis" inputMode="email" defaultValue={reglages.email_expediteur} placeholder="contact@universnibrace.com" autoComplete="off" spellCheck={false} data-1p-ignore data-lpignore="true" /></label>
+        <label>Clé Brevo {reglages.brevo_ok ? <small>(enregistrée ✓ — laissez vide pour la garder)</small> : <small>(à ajouter)</small>}<input name="cle_brevo" autoComplete="off" spellCheck={false} placeholder="xkeysib-…" data-1p-ignore data-lpignore="true" /></label>
         <h3>WhatsApp</h3>
         <label>Prestataire<select name="fournisseur" defaultValue={fournisseur}>{Object.entries(FOURNISSEURS_WHATSAPP).map(([k, f]) => <option key={k} value={k}>{f.nom}</option>)}</select></label>
         <label>Adresse d’envoi <small>(Meta : {FOURNISSEURS_WHATSAPP.meta.exemple} ; 360dialog : laissez vide)</small><input name="whatsapp_url" defaultValue={reglages.whatsapp_url} autoComplete="off" /></label>
-        <label>Jeton du prestataire {reglages.whatsapp_ok ? <small>(enregistré ✓ — laissez vide pour le garder)</small> : <small>(à ajouter)</small>}<input name="whatsapp_jeton" type="password" autoComplete="off" /></label>
+        <label>Jeton du prestataire {reglages.whatsapp_ok ? <small>(enregistré ✓ — laissez vide pour le garder)</small> : <small>(à ajouter)</small>}<input name="cle_whatsapp" autoComplete="off" spellCheck={false} data-1p-ignore data-lpignore="true" /></label>
         <label>Nom du modèle de message validé par Meta<input name="whatsapp_modele" defaultValue={reglages.whatsapp_modele} autoComplete="off" /></label>
         <details><summary>Texte du modèle à faire valider (catégorie Marketing, Français)</summary><pre style={{ whiteSpace: 'pre-wrap' }}>{MODELE_WHATSAPP}</pre></details>
-        <p className="note">Les clés sont gardées dans le coffre sécurisé de la base et ne s’affichent plus jamais. Les notifications du navigateur ne demandent aucune clé.</p>
+        <p className="note">Ne mettez jamais votre mot de passe ici. Les clés sont gardées dans le coffre sécurisé de la base et ne s’affichent plus jamais. Les notifications du navigateur ne demandent aucune clé.</p>
       </FormAction>
     </section>}
   </div>;
