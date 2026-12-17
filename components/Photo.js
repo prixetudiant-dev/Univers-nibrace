@@ -32,16 +32,17 @@ const videosFiche = (p) => {
   return base.length || !VIDEOS_LOCALES.includes(p.slug) ? base : [{ id: p.slug, src: `/produits/${p.slug}-muet.mp4` }];
 };
 
-export default function Photo({ p, className }) {
+// « prioritaire » : photo visible dès l'ouverture de la page, chargée tout de suite (plus rapide sur mobile).
+export default function Photo({ p, className, prioritaire }) {
   const [une] = photos(p);
-  return une ? <img className={className} {...pourClasse(une.src, className)} alt={une.alt} loading="lazy" decoding="async" />
+  return une ? <img className={className} {...pourClasse(une.src, className)} alt={une.alt} loading={prioritaire ? 'eager' : 'lazy'} fetchPriority={prioritaire ? 'high' : undefined} decoding="async" />
     : <div className={className + ' sans-photo'}>Photo à venir</div>;
 }
 
 export function Galerie({ p }) {
   const autres = photos(p).slice(1);
   return <div className="galerie">
-    <Photo p={p} className="grande" />
+    <Photo p={p} className="grande" prioritaire />
     {videosFiche(p).map((v) => <video key={v.src} className="grande video" src={v.src} poster={photos(p)[0] && optimisee(photos(p)[0].src, 828)} controls playsInline preload="none" aria-label={`Vidéo : ${p.name}`} />)}
     {autres.map((i) => <img key={i.src} className="grande" {...pourClasse(i.src, 'grande')} alt={i.alt} loading="lazy" decoding="async" />)}
   </div>;

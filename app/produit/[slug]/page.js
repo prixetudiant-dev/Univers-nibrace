@@ -4,7 +4,8 @@ import { Galerie, photos } from '../../../components/Photo';
 import { Prix, Actions } from '../../../components/Fiche';
 import { MePrevenir } from '../../../components/Rappels';
 import { fcfa, prix, sansRemise } from '../../../lib/outils.mjs';
-import { SITE, PAIEMENTS } from '../../../lib/config.mjs';
+import { SITE, PAIEMENTS, LIVRAISON_DAKAR } from '../../../lib/config.mjs';
+import { ordi, tablette, PAGES } from '../../../lib/pages.mjs';
 import { produit } from '../../../lib/supabase.mjs';
 
 export const dynamic = 'force-dynamic';
@@ -41,10 +42,20 @@ export default async function Page({ params }) {
   const fiche = {
     '@context': 'https://schema.org', '@type': 'Product', name: p.name, description: p.description || undefined,
     brand: p.brand ? { '@type': 'Brand', name: p.brand } : undefined, image: photos(p).map((i) => new URL(i.src, SITE).href),
-    offers: { '@type': 'Offer', price: prix(p), priceCurrency: 'XOF', url: `${SITE}/produit/${p.slug}`, itemCondition: p.condition ? 'https://schema.org/' + ({ neuf: 'NewCondition', reconditionne: 'RefurbishedCondition' }[p.condition] || 'UsedCondition') : undefined, availability: 'https://schema.org/' + (p.available_quantity > 0 ? 'InStock' : 'OutOfStock') },
+    offers: { '@type': 'Offer', price: prix(p), priceCurrency: 'XOF', url: `${SITE}/produit/${p.slug}`, itemCondition: p.condition ? 'https://schema.org/' + ({ neuf: 'NewCondition', reconditionne: 'RefurbishedCondition' }[p.condition] || 'UsedCondition') : undefined, availability: 'https://schema.org/' + (p.available_quantity > 0 ? 'InStock' : 'OutOfStock'),
+      seller: { '@type': 'Organization', name: 'Univers Nibrace', url: SITE },
+      // Livraison à Dakar (hors Dakar, prix à discuter) et retour sous 24 heures en boutique (voir /conditions).
+      shippingDetails: { '@type': 'OfferShippingDetails', shippingRate: { '@type': 'MonetaryAmount', value: LIVRAISON_DAKAR, currency: 'XOF' },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'SN', addressRegion: 'Dakar' } },
+      hasMerchantReturnPolicy: { '@type': 'MerchantReturnPolicy', applicableCountry: 'SN', returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 1, returnMethod: 'https://schema.org/ReturnInStore' } },
   };
+  // Fil d'Ariane lu par Google : Accueil › rayon › produit.
+  const rayon = ordi(p) ? 'ordinateur-portable-dakar' : tablette(p) ? 'tablette-dakar' : Object.keys(PAGES).find((k) => k !== 'ordinateur-portable-dakar' && k !== 'tablette-dakar' && PAGES[k].filtre?.(p));
+  const ariane = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { name: 'Accueil', item: SITE + '/' }, rayon && { name: PAGES[rayon].lien, item: `${SITE}/ordinateurs/${rayon}` }, { name: p.name, item: `${SITE}/produit/${p.slug}` },
+  ].filter(Boolean).map((e, i) => ({ '@type': 'ListItem', position: i + 1, ...e })) };
   return <div className="page detail">
-    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(fiche).replace(/</g, '\\u003c') }} />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([fiche, ariane]).replace(/</g, '\\u003c') }} />
     <Galerie p={p} />
     <div>
       <h1>{p.name}</h1>
