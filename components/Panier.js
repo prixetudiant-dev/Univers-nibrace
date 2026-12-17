@@ -2,6 +2,7 @@
 import Link from 'next/link';
 import { createContext, useContext, useEffect, useState } from 'react';
 import { QTE_MAX } from '../lib/config.mjs';
+import { copierPanier } from './Rappels';
 
 const Ctx = createContext(null);
 export const usePanier = () => useContext(Ctx);
@@ -19,6 +20,7 @@ export function PanierProvider({ children }) {
   useEffect(() => {
     if (!pret) return;
     try { localStorage.setItem('panier', JSON.stringify(lignes)); } catch { /* stockage indisponible */ }
+    copierPanier(lignes); // client inscrit aux rappels : rappel si le panier est oublié
   }, [lignes, pret]);
   const fixer = (id, q) => setLignes((ls) => ls
     .map((l) => (l.id === id ? { ...l, quantite: Math.min(q, l.max || QTE_MAX) } : l)).filter((l) => l.quantite > 0));

@@ -12,6 +12,7 @@ export default function Page() {
       <ul>
         <li><strong>Commandes :</strong> votre nom, votre numéro de téléphone et votre adresse de livraison, pour préparer et livrer votre commande.</li>
         <li><strong>Carte d’étudiant :</strong> votre nom, votre école, votre téléphone et la photo de votre carte, uniquement pour vérifier votre droit au prix étudiant. Seule l’équipe chargée de la vérification voit la photo.</li>
+        <li><strong>Rappels (si vous vous inscrivez) :</strong> votre prénom, votre email, votre numéro WhatsApp ou l’autorisation de notification de votre navigateur, les produits que vous suivez et une copie de votre panier, pour vous envoyer nos nouveautés, nos promos et vos rappels. Désinscription en un clic depuis chaque message ou sur la page <a href="/rappels">Mes rappels</a> : vos adresses sont alors effacées.</li>
         <li><strong>Assistance à distance :</strong> votre téléphone, la description de votre problème et l’identifiant de connexion que vous nous donnez, pour vous dépanner. Le technicien n’accède à votre ordinateur qu’avec votre accord.</li>
       </ul>
     </section>

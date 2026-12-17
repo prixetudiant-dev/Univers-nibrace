@@ -166,3 +166,5 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 .chiffre b{display:block;font-size:28px;line-height:1.15}.chiffre span{font-size:14px;color:var(--gris)}
 .chiffre.alerte{background:#fff1ec;outline:2px solid var(--corail)}
 .installer{display:flex;gap:14px;align-items:center}.installer img{border-radius:14px;flex:none}
+.bloc-rappels summary{list-style:none;cursor:pointer;width:fit-content}.bloc-rappels summary::-webkit-details-marker{display:none}.bloc-rappels[open] summary{margin-bottom:14px}.rappels{max-width:520px}
+footer .bloc-rappels{margin:14px 0}footer .rappels .note,footer .rappels small{color:#C9D6F2}footer .rappels .erreur{color:#FFB4A8}footer .conseil{color:var(--nuit);max-width:520px}

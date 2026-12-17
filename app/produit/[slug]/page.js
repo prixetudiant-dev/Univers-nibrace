@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { Galerie, photos } from '../../../components/Photo';
 import { Prix, Actions } from '../../../components/Fiche';
+import { MePrevenir } from '../../../components/Rappels';
 import { fcfa, prix, sansRemise } from '../../../lib/outils.mjs';
 import { SITE, PAIEMENTS } from '../../../lib/config.mjs';
 import { produit } from '../../../lib/supabase.mjs';
@@ -50,6 +51,7 @@ export default async function Page({ params }) {
       <Prix p={p} />
       {!sansRemise(p) && <p className="note">Prix étudiant accordé après <Link href="/etudiant">vérification de votre carte</Link>.</p>}
       <Actions p={p} />
+      <MePrevenir produit={p.id} epuise={!(p.available_quantity > 0)} />
       <p><a className="btn clair" href={`https://wa.me/?text=${encodeURIComponent(`${p.name} à ${fcfa(prix(p))} chez Univers Nibrace : ${SITE}/produit/${p.slug}`)}`} target="_blank" rel="noreferrer">Partager à un ami</a></p>
       <p className="note">Paiement : {PAIEMENTS}.</p>
       {p.description && <p>{p.description}</p>}

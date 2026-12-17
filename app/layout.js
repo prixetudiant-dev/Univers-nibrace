@@ -4,6 +4,7 @@ import { siFacebook, siInstagram, siTiktok } from 'simple-icons';
 import { PanierProvider, LienPanier } from '../components/Panier';
 import Onglets from '../components/Onglets';
 import Visite from '../components/Visite';
+import { RappelsProvider, BlocRappels } from '../components/Rappels';
 import Retour from '../components/Retour';
 import { SITE, RESEAUX, WHATSAPP_AFFICHE, TELEPHONE, MAPS } from '../lib/config.mjs';
 import { lienWhatsApp } from '../lib/outils.mjs';
@@ -27,7 +28,7 @@ export const metadata = {
 export default async function Layout({ children }) {
   const r = await reglagesPublics();
   const message = annonce(r.annonce), h = horaires(r.boutique);
-  return <html lang="fr"><body><PanierProvider>
+  return <html lang="fr"><body><RappelsProvider actif={r.rappels_public?.actif === true}><PanierProvider>
     <header className="tete"><Link href="/" className="marque"><img src="/logo.png" alt="" width="38" height="36" />UNIVERS NIBRACE</Link><div className="tete-droite"><Link href="/recherche" className="lien-recherche" aria-label="Rechercher un produit"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg><span>Rechercher</span></Link><LienPanier /></div></header>
     {message && <p className="annonce" role="status">{message}</p>}
     <Onglets />
@@ -37,6 +38,7 @@ export default async function Layout({ children }) {
     <footer><div>
       <h2>Une question ?</h2>
       <a className="btn" href={lienWhatsApp('Bonjour Univers Nibrace, ')}>WhatsApp {WHATSAPP_AFFICHE}</a> <a className="btn blanc" href={'tel:' + TELEPHONE}>Appeler</a>
+      <BlocRappels />
       <nav aria-label="Réseaux sociaux">{RESEAUX.map(([n, u]) => <a key={n} className="btn blanc reseau" href={u} target="_blank" rel="noreferrer">
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
       </a>)}</nav>
@@ -45,5 +47,5 @@ export default async function Layout({ children }) {
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
       <Link href="/equipe">Espace équipe</Link>
     </div></footer>
-  </PanierProvider></body></html>;
+  </PanierProvider></RappelsProvider></body></html>;
 }
