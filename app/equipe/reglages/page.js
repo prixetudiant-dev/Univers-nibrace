@@ -30,6 +30,7 @@ export default async function Page() {
       <li><Link href="/equipe/produits" prefetch={false}>Produits, prix, photos et stock</Link></li>
       {peut(droits, 'catalogue') && <li><Link href="/equipe/publicite" prefetch={false}>Budget de publicité</Link></li>}
       {peut(droits, 'assistance') && <li><Link href="/equipe/techniciens" prefetch={false}>Techniciens de l’assistance</Link></li>}
+      <li><Link href="/equipe/rappels" prefetch={false}>Rappels clients (email, WhatsApp, notifications) et leurs clés</Link></li>
       <li><Link href="/equipe/comptes" prefetch={false}>Comptes de l’équipe</Link></li>
     </ul><p className="note">Le numéro WhatsApp, la remise étudiante et les liens des réseaux sociaux se changent dans le code du site : demandez-le-moi.</p></section>
   </div>;
