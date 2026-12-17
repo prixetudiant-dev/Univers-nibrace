@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Photo from './Photo';
 import { BoutonAjouter } from './Panier';
 import { fcfa, prix, prixEtudiant, sansRemise, lienWhatsApp } from '../lib/outils.mjs';
+import { ordi } from '../lib/pages.mjs';
 
 export const attribut = (p, cle) => p.product_attributes?.find((a) => a.key === cle)?.value;
 export const ecran = (p) => [p.screen_inches && `${String(Number(p.screen_inches)).replace('.', ',')}"`, attribut(p, 'Écran')].filter(Boolean).join(' ');
@@ -31,7 +32,7 @@ export default function Fiche({ p }) {
         {p.processor && <span>{p.processor}{p.cpu_generation && `, ${p.cpu_generation}`}</span>}
         <span>{memoire(p)}</span>
         <span>{ecran(p)}</span>
-        {!p.processor && p.description && <span className="resume">{p.description}</span>}
+        {!ordi(p) && p.description && <span className="resume">{p.description}</span>}
         {p.warranty_months > 0 && <span>Garantie {p.warranty_months} mois</span>}
       </div>
     </div>
