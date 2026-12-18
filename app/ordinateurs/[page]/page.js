@@ -41,7 +41,7 @@ export default async function Page({ params }) {
     </section>
     <section className="section">
       <h2>Acheter à Dakar</h2>
-      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne (<a href={MAPS} target="_blank" rel="noreferrer">voir sur Google Maps</a>). Paiement : {PAIEMENTS}. {!c.telephone && <Link href="/etudiant">−10 % avec une carte d’étudiant vérifiée.</Link>}</p>
+      <p>Univers Nibrace, Médina, rue 37 angle Blaise Diagne (<a href={MAPS} target="_blank" rel="noreferrer">voir sur Google Maps</a>). Paiement : {PAIEMENTS}. {!c.sansRemise && <Link href="/etudiant">−10 % avec une carte d’étudiant vérifiée.</Link>}</p>
     </section>
   </div>;
 }

@@ -27,7 +27,7 @@ export default function Conditions() {
     <p>Les prix sont indiqués en francs CFA (FCFA), hors frais de livraison. Paiement : {PAIEMENTS}.</p>
 
     <h2>Prix étudiant</h2>
-    <p>La remise de 10 % est accordée après vérification de votre carte d’étudiant. Elle ne s’applique pas aux téléphones. <Link href="/etudiant">En savoir plus.</Link></p>
+    <p>La remise de 10 % est accordée après vérification de votre carte d’étudiant. Elle s’applique uniquement aux ordinateurs. <Link href="/etudiant">En savoir plus.</Link></p>
 
     <h2>Commande et livraison</h2>
     <p>Les commandes passées sur le site sont confirmées sur WhatsApp. Vos articles sont réservés 48 heures. Livraison : {fcfa(LIVRAISON_DAKAR)} à Dakar. Hors de Dakar, le prix de la livraison se discute sur WhatsApp avant de confirmer la commande. Vous pouvez aussi retirer votre commande à la boutique.</p>
