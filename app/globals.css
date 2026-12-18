@@ -168,3 +168,45 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 .installer{display:flex;gap:14px;align-items:center}.installer img{border-radius:14px;flex:none}
 .bloc-rappels summary{list-style:none;cursor:pointer;width:fit-content}.bloc-rappels summary::-webkit-details-marker{display:none}.bloc-rappels[open] summary{margin-bottom:14px}.rappels{max-width:520px}
 footer .bloc-rappels{margin:14px 0}footer .rappels .note,footer .rappels small{color:#C9D6F2}footer .rappels .erreur{color:#FFB4A8}footer .conseil{color:var(--nuit);max-width:520px}
+
+/* ===== Refonte visuelle : en-tête, accueil, fiches produits, WhatsApp ===== */
+:root{--ombre:0 1px 2px rgb(11 31 68/.05),0 8px 24px rgb(11 31 68/.07);--ombre-forte:0 2px 4px rgb(11 31 68/.06),0 18px 40px rgb(11 31 68/.14)}
+body{-webkit-font-smoothing:antialiased}
+/* En-tête qui reste visible en haut, légèrement transparent */
+.tete{position:sticky;top:0;z-index:50;background:rgb(255 255 255/.9);-webkit-backdrop-filter:saturate(1.6) blur(12px);backdrop-filter:saturate(1.6) blur(12px);border-bottom:1px solid #E3E8F0}
+.btn{border-radius:12px;gap:8px}
+/* Bandeau d'accueil : fond avec lueurs, un seul bouton principal */
+.heros{background:radial-gradient(55% 90% at 88% 0%,rgb(29 78 216/.6),transparent 65%),radial-gradient(45% 70% at 0% 100%,rgb(255 122 102/.16),transparent 60%),var(--nuit)}
+.heros>div{padding-top:44px;padding-bottom:48px}
+.heros p{font-size:17px;color:#D6E0F5}
+.heros .boutons .btn:not(.blanc){background:rgb(255 255 255/.08);border:1px solid rgb(255 255 255/.3);color:#fff}
+.heros .boutons .btn:not(.blanc):hover{background:rgb(255 255 255/.16);filter:none}
+.heros .btn.blanc{box-shadow:0 6px 20px rgb(0 0 0/.25)}
+/* Titre de section */
+#ordinateurs h2{font-size:clamp(26px,3vw,32px)}
+/* Grille : 3 à 4 produits par ligne sur ordinateur */
+.grille{grid-template-columns:repeat(auto-fill,minmax(min(100%,262px),1fr));gap:16px}
+@media(max-width:699px){.grille{grid-template-columns:1fr;gap:12px}}
+/* Fiches produits : carte entière cliquable, titre sombre, photo sur fond clair */
+.fiche{position:relative;border-color:#E8EDF4;border-radius:18px;padding:12px 12px 14px;gap:12px;box-shadow:var(--ombre)}
+.fiche .vignette{background:#EEF2F8;border-radius:12px}
+.fiche .infos{gap:4px}
+.fiche .infos h3{font-size:16px;line-height:1.3;margin-bottom:2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.fiche .infos h3 a{color:var(--nuit);background:none;animation:none;font-weight:700}
+.fiche .infos h3 a:after{content:"";position:absolute;inset:0;border-radius:18px}
+.fiche:hover .infos h3 a{color:var(--bleu)}
+.fiche .infos .garantie{align-self:flex-start;margin-top:4px;padding:3px 10px;border-radius:99px;background:#DCFCE7;color:#166534;font-size:13px;font-weight:600}
+.fiche .prix,.fiche .actions{position:relative;z-index:1}
+.fiche .prix{padding-top:12px;border-top:1px dashed #DDE3ED}
+.fiche .prix strong{font-size:21px;letter-spacing:-.01em}
+.etu{background:#FFE9E4;color:#9A2F1E;border-radius:99px;font-size:13px;padding:6px 11px}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){.fiche:hover{transform:translateY(-4px);box-shadow:var(--ombre-forte)}}
+/* Bouton WhatsApp aux couleurs de WhatsApp */
+.btn.whatsapp{background:#25D366;color:#0B1F44}
+.btn.whatsapp:hover{filter:brightness(.95)}
+.fiche .btn.whatsapp{flex:none;width:52px;padding:0}
+.fiche .btn.whatsapp span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.detail .btn.whatsapp{width:auto;padding:0 18px}.detail .btn.whatsapp span{position:static;width:auto;height:auto;clip:auto}
+/* Pied de page plus aéré */
+footer>div{padding-top:48px;padding-bottom:40px}
+.fiche .prix{display:grid;justify-items:start;gap:6px}.fiche .etu{margin-left:0}
