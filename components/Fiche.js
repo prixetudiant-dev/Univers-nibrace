@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { siWhatsapp } from 'simple-icons';
 import Photo from './Photo';
 import { BoutonAjouter } from './Panier';
 import { fcfa, prix, prixEtudiant, sansRemise, lienWhatsApp } from '../lib/outils.mjs';
@@ -19,7 +20,7 @@ export function Prix({ p }) {
 export function Actions({ p }) {
   return <div className="actions">
     <BoutonAjouter p={{ id: p.id, nom: p.name, prix: prix(p), dispo: p.available_quantity ?? 0, sansRemise: sansRemise(p) }} />
-    <a className="btn nuit" href={lienWhatsApp(`Bonjour Univers Nibrace, je suis intéressé par : ${p.name} à ${fcfa(prix(p))}.`)}>WhatsApp</a>
+    <a className="btn whatsapp" href={lienWhatsApp(`Bonjour Univers Nibrace, je suis intéressé par : ${p.name} à ${fcfa(prix(p))}.`)}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg><span>WhatsApp</span></a>
   </div>;
 }
 
@@ -33,7 +34,7 @@ export default function Fiche({ p }) {
         <span>{memoire(p)}</span>
         <span>{ecran(p)}</span>
         {!ordi(p) && p.description && <span className="resume">{p.description}</span>}
-        {p.warranty_months > 0 && <span>Garantie {p.warranty_months} mois</span>}
+        {p.warranty_months > 0 && <span className="garantie">Garantie {p.warranty_months} mois</span>}
       </div>
     </div>
     <Prix p={p} />

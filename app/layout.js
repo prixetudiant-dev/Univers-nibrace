@@ -1,6 +1,6 @@
 import './globals.css';
 import Link from 'next/link';
-import { siFacebook, siInstagram, siTiktok } from 'simple-icons';
+import { siFacebook, siInstagram, siTiktok, siWhatsapp } from 'simple-icons';
 import { PanierProvider, LienPanier } from '../components/Panier';
 import Onglets from '../components/Onglets';
 import Visite from '../components/Visite';
@@ -37,7 +37,7 @@ export default async function Layout({ children }) {
     <main>{children}</main>
     <footer><div>
       <h2>Une question ?</h2>
-      <a className="btn" href={lienWhatsApp('Bonjour Univers Nibrace, ')}>WhatsApp {WHATSAPP_AFFICHE}</a> <a className="btn blanc" href={'tel:' + TELEPHONE}>Appeler</a>
+      <a className="btn whatsapp" href={lienWhatsApp('Bonjour Univers Nibrace, ')}><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d={siWhatsapp.path} /></svg>WhatsApp {WHATSAPP_AFFICHE}</a> <a className="btn blanc" href={'tel:' + TELEPHONE}>Appeler</a>
       <BlocRappels />
       <nav aria-label="Réseaux sociaux">{RESEAUX.map(([n, u]) => <a key={n} className="btn blanc reseau" href={u} target="_blank" rel="noreferrer">
         {LOGOS[n] && <svg viewBox="0 0 24 24" width="20" height="20" fill={'#' + LOGOS[n].hex} aria-hidden="true"><path d={LOGOS[n].path} /></svg>}{n}
