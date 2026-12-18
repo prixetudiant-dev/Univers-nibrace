@@ -76,14 +76,14 @@ export default function Page() {
     </div>)}
     <p className="total"><span>Total hors livraison</span><strong>{fcfa(total)}</strong></p>
     {etudiant && remise > 0 && <p className="total etu-total"><span>Prix étudiant estimé (−{REMISE} %)</span><strong>{fcfa(total - remise)}</strong></p>}
-    {etudiant && remise > 0 && <p className="note">Remise accordée après vérification de votre carte d’étudiant{lignes.some((l) => l.sansRemise) && ', hors téléphones'}.</p>}
+    {etudiant && remise > 0 && <p className="note">Remise accordée après vérification de votre carte d’étudiant{lignes.some((l) => l.sansRemise) && ', hors produits sans remise'}.</p>}
     <p className="note"><strong>Livraison :</strong> {fcfa(LIVRAISON_DAKAR)} à Dakar ; hors de Dakar, le prix se discute sur WhatsApp. Retrait possible à la boutique de la Médina.</p>
     <form onSubmit={commander} className="formulaire">
       <label>Nom complet<input name="nom" required maxLength={100} autoComplete="name" /></label>
       <label>Téléphone<input name="telephone" type="tel" required placeholder="77 123 45 67" autoComplete="tel" /></label>
       <label>Adresse de livraison<textarea name="adresse" required rows={2} maxLength={300} autoComplete="street-address" /></label>
-      {lignes.every((l) => l.sansRemise) ? <p className="note">Pas de remise étudiante sur les téléphones.</p>
-        : <label className="case"><input type="checkbox" name="etudiant" checked={etudiant} onChange={(e) => setEtudiant(e.target.checked)} />Je suis étudiant(e) : je demande −10 %{lignes.some((l) => l.sansRemise) && ' (hors téléphones)'}</label>}
+      {lignes.every((l) => l.sansRemise) ? <p className="note">Pas de remise étudiante sur ces produits.</p>
+        : <label className="case"><input type="checkbox" name="etudiant" checked={etudiant} onChange={(e) => setEtudiant(e.target.checked)} />Je suis étudiant(e) : je demande −10 %{lignes.some((l) => l.sansRemise) && ' (hors produits sans remise)'}</label>}
       <input className="piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p className="conseil paiement"><strong>Paiement :</strong> {PAIEMENTS}. Vous réglez après confirmation de votre commande sur WhatsApp.</p>
       {etat.erreur && <p className="erreur" role="alert">{etat.erreur}</p>}
