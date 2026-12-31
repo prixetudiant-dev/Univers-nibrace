@@ -4,6 +4,7 @@ Site de vente (Next.js + Supabase), à héberger sur Vercel.
 
 - `/` catalogue, `/produit/…` fiche, `/panier` commande, `/etudiant` envoi de la carte
 - `/equipe/commandes` et `/equipe/produits` : gestion (droits `commandes`, `catalogue`, `stock`)
+- `/proforma` : pro-forma en ligne (prix du site) ; `/equipe/proforma` : prix et configuration modifiables (droit `commandes`)
 - `/equipe/assistance` : espace techniciens ; `/equipe/techniciens` : gestion des comptes (droits `assistance` et `parametres`)
 - `/equipe` validation des cartes étudiantes (connexion obligatoire)
 

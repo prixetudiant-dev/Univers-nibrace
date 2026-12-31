@@ -130,7 +130,11 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 /* Facture pro-forma */
 .pf-recherche{display:block;font-weight:600}.pf-recherche input{display:block;width:100%;margin-top:6px;min-height:48px;padding:0 14px;border:1px solid var(--trait);border-radius:10px;font:16px Inter,sans-serif}
 .pf-choix{list-style:none;margin:8px 0 16px;padding:0;border:1px solid var(--trait);border-radius:10px;background:#fff}.pf-choix li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid #E3E8F0}.pf-choix li:first-child{border-top:0}.pf-choix .btn{min-height:40px;padding:0 14px;font-size:15px;flex:none}
+.pf-edition{margin:12px 0;padding:12px 16px 16px}.pf-edition .note{margin:-6px 0 0}.pf-edition .qte span{min-width:28px;text-align:center}
+.pf-lien{min-height:44px;padding:0;border:0;background:none;color:var(--bleu);font:600 15px Inter,sans-serif;cursor:pointer}.qte .pf-retirer{width:auto;margin-left:auto;padding:0 8px;border:0;color:var(--rouge);font-size:15px}
+.pf-ref{display:block}.pf-config{display:block;font-size:13px;white-space:pre-line;overflow-wrap:anywhere}
 .pf-barre{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;max-width:794px;margin:0 auto 10px}
+.pf-menu{display:block;max-width:600px;margin:0 auto;padding-bottom:0}.pf-menu+.page{padding-top:0}
 .pf-cadre{overflow-x:auto;padding-bottom:12px}
 .pf-feuille{width:794px;min-height:1123px;margin:0 auto;padding:56px 54px 90px;background:#fff;color:#0B1F44;position:relative;box-shadow:0 2px 14px rgb(0 0 0/.12);font-size:14px;line-height:1.45}
 .pf-tete{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:3px solid #1F3F8F;padding-bottom:10px}.pf-tete img{height:150px;width:auto;display:block}
@@ -147,10 +151,10 @@ footer a:not(.btn,.marque,.ligne,.filtres a):hover,footer a:not(.btn,.marque,.li
 @media print{
   @page{size:A4;margin:0}
   body:has(.pf-feuille){background:#fff}
-  body:has(.pf-feuille) :is(.tete,.onglets,body>footer,.pf-barre){display:none!important}
+  body:has(.pf-feuille) :is(.tete,.onglets,.retour,body>footer,.pf-barre){display:none!important}
   body:has(.pf-feuille) main{min-height:0}
-  .pf-zone{padding:0}.pf-cadre{overflow:visible;padding:0}
-  .pf-feuille{box-shadow:none;width:210mm;min-height:297mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  main>.pf-zone{padding:0!important}.pf-cadre{overflow:visible;padding:0}
+  .pf-feuille{box-shadow:none;width:210mm;min-height:296.5mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 /* Publicité (espace équipe) : aperçu d'annonce */
 .pub-carte{background:#fff;border:1px solid #E3E8F0;border-radius:14px;margin-bottom:18px;overflow:hidden}
