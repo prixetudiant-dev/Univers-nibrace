@@ -4,6 +4,7 @@ import { siFacebook, siInstagram, siTiktok, siWhatsapp } from 'simple-icons';
 import { PanierProvider, LienPanier } from '../components/Panier';
 import Onglets from '../components/Onglets';
 import Visite from '../components/Visite';
+import Parrain from '../components/Parrain';
 import { RappelsProvider, BlocRappels } from '../components/Rappels';
 import Retour from '../components/Retour';
 import { SITE, RESEAUX, WHATSAPP_AFFICHE, TELEPHONE, MAPS } from '../lib/config.mjs';
@@ -12,6 +13,7 @@ import { PAGES } from '../lib/pages.mjs';
 import { NINEA, RC } from '../lib/proforma.mjs';
 import { reglagesPublics } from '../lib/supabase.mjs';
 import { adresse, annonce, horaires } from '../lib/reglages.mjs';
+import { reglagesRevendeurs } from '../lib/revendeurs.mjs';
 
 const LOGOS = { Facebook: siFacebook, Instagram: siInstagram, TikTok: siTiktok };
 
@@ -33,6 +35,7 @@ export default async function Layout({ children }) {
     {message && <p className="annonce" role="status">{message}</p>}
     <Onglets />
     <Visite />
+    <Parrain />
     <Retour />
     <main>{children}</main>
     <footer><div>
@@ -45,7 +48,7 @@ export default async function Layout({ children }) {
       <nav aria-label="Nos produits"><Link href="/assistance">Assistance à distance</Link><Link href="/proforma">Facture pro-forma</Link>{Object.entries(PAGES).map(([n, c]) => <Link key={n} href={'/ordinateurs/' + n}>{c.lien}</Link>)}</nav>
       <p>Univers Nibrace, {adresse(r.boutique)} · <a href={MAPS} target="_blank" rel="noreferrer">Voir sur Google Maps</a><br />Ouvert {h.charAt(0).toLowerCase() + h.slice(1)}<br />RC : {RC} · NINEA : {NINEA}</p>
       <nav aria-label="Informations"><Link href="/conditions">Conditions de vente, garantie et retours</Link><Link href="/confidentialite">Confidentialité</Link></nav>
-      <Link href="/equipe">Espace équipe</Link>
+      <nav aria-label="Revendeurs et équipe">{reglagesRevendeurs(r.revendeurs).actif && <Link href="/devenir-revendeur">Devenir revendeur</Link>}<Link href="/revendeur" prefetch={false}>Espace revendeur</Link><Link href="/equipe">Espace équipe</Link></nav>
     </div></footer>
   </PanierProvider></RappelsProvider></body></html>;
 }

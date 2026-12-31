@@ -214,3 +214,7 @@ body{-webkit-font-smoothing:antialiased}
 /* Pied de page plus aéré */
 footer>div{padding-top:48px;padding-bottom:40px}
 .fiche .prix{display:grid;justify-items:start;gap:6px}.fiche .etu{margin-left:0}
+/* Espace revendeur */
+.rev-lien{overflow-wrap:anywhere;font-weight:600}
+.rev-mois{list-style:none;margin:0;padding:0}.rev-mois li{display:grid;grid-template-columns:44px 1fr 104px;gap:12px;align-items:center;padding:7px 0}.rev-mois i{height:16px;background:var(--clair);border-radius:4px;overflow:hidden}.rev-mois i b{display:block;height:100%;background:var(--bleu);border-radius:4px}.rev-mois li>span:last-child{text-align:right;line-height:1.25}.rev-mois small{display:block}
+.section[id],.conseil[id]{scroll-margin-top:80px}

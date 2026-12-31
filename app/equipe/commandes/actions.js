@@ -13,6 +13,8 @@ const MESSAGES = {
   RESERVATION_EXPIREE: 'La réservation a expiré.',
   ANNULATION_IMPOSSIBLE: 'Cette commande ne peut plus être annulée.',
   TRANSITION_INTERDITE: 'Cette étape n’est pas possible maintenant. Rechargez la page.',
+  DEJA_PAYEE: 'Le paiement est déjà enregistré.',
+  MOYEN_INVALIDE: 'Choisissez le moyen de paiement.',
   PAIEMENT_EN_LIGNE_ATTENDU: 'Cette commande attend un paiement en ligne.',
 };
 
@@ -50,4 +52,14 @@ export async function annuler(_a, f) {
   const motif = texte(f.get('motif'), 200);
   if (!motif) return { erreur: 'Indiquez le motif.' };
   return executer(f, (j, id) => base(j, 'rpc/cancel_order', 'POST', { p_order_id: id, p_reason: motif }));
+}
+
+export async function paiementRecu(_a, f) {
+  return executer(f, (j, id) => base(j, 'rpc/mark_order_paid', 'POST', { p_order_id: id, p_moyen: texte(f.get('moyen'), 20) }));
+}
+
+export async function rembourser(_a, f) {
+  const motif = texte(f.get('motif'), 200);
+  if (!motif) return { erreur: 'Indiquez le motif.' };
+  return executer(f, (j, id) => base(j, 'rpc/refund_order', 'POST', { p_order_id: id, p_reason: motif, p_restock: f.get('stock') === 'on' }));
 }

@@ -26,8 +26,10 @@ export default async function Page() {
     unstable_rethrow(e); // redirection vers la connexion
     console.error('tableau', e.message);
   }
+  const rev = peut(droits, 'revendeurs') ? await Promise.all([base(jeton, 'resellers?select=id&statut=eq.en_attente'), base(jeton, 'reseller_withdrawals?select=id&statut=in.(en_attente,approuve)'),
+    base(jeton, 'reseller_commissions?select=id&suspect=not.is.null&controle=is.null&statut=neq.annulee')]).then((l) => l.map((x) => x.length)).catch((e) => { console.error('tableau', e.message); return null; }) : null;
   const ventes = 'ca_jour' in t, stock = 'produits_en_ligne' in t, gerant = peut(droits, 'parametres');
-  const attente = (t.commandes_a_traiter || 0) + (t.cartes_en_attente || 0) + (t.assistance_en_attente || 0);
+  const attente = (t.commandes_a_traiter || 0) + (t.cartes_en_attente || 0) + (t.assistance_en_attente || 0) + (rev ? rev[0] + rev[1] : 0);
   const signal = [t.derniere_commande, t.derniere_carte, t.derniere_assistance].join('|');
   return <div className="page etroite"><Veille signal={signal} attente={attente} titre="UN Gestion" />
     <MenuEquipe droits={droits} ici="tableau" /><h1>Tableau de bord</h1>
@@ -41,6 +43,7 @@ export default async function Page() {
       {ventes && <Chiffre valeur={n(t.commandes_a_traiter)} texte="Commandes à traiter" lien="/equipe/commandes" alerte={t.commandes_a_traiter > 0} />}
       {'cartes_en_attente' in t && <Chiffre valeur={n(t.cartes_en_attente)} texte="Cartes étudiantes à vérifier" lien="/equipe" alerte={t.cartes_en_attente > 0} />}
       {'assistance_en_attente' in t && <Chiffre valeur={n(t.assistance_en_attente)} texte={`Demandes d’assistance (${n(t.assistance_en_cours)} en cours)`} lien="/equipe/assistance" alerte={t.assistance_en_attente > 0} />}
+      {rev && <Chiffre valeur={n(rev[0] + rev[1] + rev[2])} texte={`Revendeurs : ${rev[0]} inscription${rev[0] > 1 ? 's' : ''}, ${rev[1]} retrait${rev[1] > 1 ? 's' : ''}, ${rev[2]} vente${rev[2] > 1 ? 's' : ''} à vérifier`} lien="/equipe/revendeurs" alerte={rev[0] + rev[1] + rev[2] > 0} />}
       {stock && <Chiffre valeur={n(t.brouillons)} texte="Produits à finir" lien="/equipe/produits" />}
       {!ventes && !stock && !('cartes_en_attente' in t) && !('assistance_en_attente' in t) && <p>Rien à faire pour le moment.</p>}
     </div><p className="note">Cette page se met à jour toute seule et sonne quand une commande, une carte ou une demande arrive, tant que l’application est ouverte.</p></section>

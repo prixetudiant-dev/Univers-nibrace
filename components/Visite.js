@@ -3,12 +3,12 @@ import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { jour } from '../lib/visites.mjs';
 
-// Compte chaque navigateur une fois par jour, sans identifiant. L'espace équipe n'est pas compté.
+// Compte chaque navigateur une fois par jour, sans identifiant. Les espaces équipe et revendeur ne sont pas comptés.
 let envoyee = false;
 export default function Visite() {
   const ici = usePathname();
   useEffect(() => {
-    if (envoyee || ici === '/equipe' || ici.startsWith('/equipe/')) return;
+    if (envoyee || /^\/(equipe|revendeur)(\/|$)/.test(ici)) return;
     try {
       const avant = localStorage.getItem('visite'), j = jour();
       envoyee = true;

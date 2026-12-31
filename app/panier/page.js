@@ -10,7 +10,12 @@ import { PAIEMENTS, REMISE, LIVRAISON_DAKAR } from '../../lib/config.mjs';
 export default function Page() {
   const { lignes, pret, fixer, vider } = usePanier();
   const [etat, setEtat] = useState({});
-  const [etudiant, setEtudiant] = useState(false);
+  const [coche, setEtudiant] = useState(false);
+  const [code, setCode] = useState('');
+  const avecCode = code.trim() !== '';
+  const etudiant = coche && !avecCode; // pas de remise étudiante avec un code revendeur
+  // Client venu par le lien d'un revendeur : son code est déjà rempli.
+  useEffect(() => { fetch('/api/parrainage').then((r) => r.json()).then((d) => { if (d.code) setCode((c) => c || d.code); }).catch(() => {}); }, []);
   const total = lignes.reduce((s, l) => s + l.prix * l.quantite, 0);
   // Estimation seulement : la base recalcule la remise et l'équipe la valide après vérification de la carte.
   const remise = lignes.filter((l) => !l.sansRemise).reduce((s, l) => s + Math.floor((l.prix * REMISE) / 100) * l.quantite, 0);
@@ -25,7 +30,7 @@ export default function Page() {
     try {
       const r = await fetch('/api/commande', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
         nom: f.get('nom'), telephone: f.get('telephone'), adresse: f.get('adresse'), site: f.get('site'),
-        etudiant: f.get('etudiant') === 'on', articles: lignes.map((l) => ({ product_id: l.id, quantity: l.quantite })),
+        etudiant, code: code.trim(), articles: lignes.map((l) => ({ product_id: l.id, quantity: l.quantite })),
       }) });
       const d = await r.json();
       if (r.status >= 500) {
@@ -33,7 +38,7 @@ export default function Page() {
         setEtat({ erreur: 'L’enregistrement ne marche pas pour le moment. Envoyez votre commande sur WhatsApp :', secours: lienWhatsApp(
           'Bonjour Univers Nibrace, je souhaite commander :\n' + lignes.map((l) => `- ${l.quantite} x ${l.nom}`).join('\n')
           + `\nTotal hors livraison : ${fcfa(total)}\nNom : ${f.get('nom')}\nTéléphone : ${f.get('telephone')}\nAdresse : ${f.get('adresse')}`
-          + (f.get('etudiant') === 'on' ? '\nJe demande la remise étudiante.' : '')) });
+          + (avecCode ? `\nCode revendeur : ${code.trim()}` : '') + (etudiant ? '\nJe demande la remise étudiante.' : '')) });
         return;
       }
       if (!r.ok) throw new Error(d.erreur);
@@ -82,7 +87,9 @@ export default function Page() {
       <label>Nom complet<input name="nom" required maxLength={100} autoComplete="name" /></label>
       <label>Téléphone<input name="telephone" type="tel" required placeholder="77 123 45 67" autoComplete="tel" /></label>
       <label>Adresse de livraison<textarea name="adresse" required rows={2} maxLength={300} autoComplete="street-address" /></label>
+      <label>Code revendeur (facultatif)<input name="code" value={code} onChange={(e) => setCode(e.target.value)} maxLength={20} placeholder="Ex. LAMINE10" autoComplete="off" autoCapitalize="characters" /></label>
       {lignes.every((l) => l.sansRemise) ? <p className="note">Pas de remise étudiante sur ces produits.</p>
+        : avecCode ? <p className="note">La remise étudiante ne se cumule pas avec un code revendeur. Vous êtes étudiant(e) ? Effacez le code pour la demander.</p>
         : <label className="case"><input type="checkbox" name="etudiant" checked={etudiant} onChange={(e) => setEtudiant(e.target.checked)} />Je suis étudiant(e) : je demande −10 %{lignes.some((l) => l.sansRemise) && ' (hors produits sans remise)'}</label>}
       <input className="piege" name="site" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <p className="conseil paiement"><strong>Paiement :</strong> {PAIEMENTS}. Vous réglez après confirmation de votre commande sur WhatsApp.</p>
